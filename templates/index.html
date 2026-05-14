@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LawGyan AI - Login & Signup</title>
+
+<!-- Google Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0b0b0b;
+    color: #e5e5e5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid rgba(255,215,0,0.1);
+}
+
+.logo {
+    font-weight: bold;
+    color: gold;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: gold;
+}
+
+/* MAIN CONTAINER */
+.main-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* CARD CONTAINER */
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+    overflow: visible;
+}
+
+.auth-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 20px;
+    padding: 50px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.auth-header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.auth-header h1 span {
+    color: gold;
+}
+
+.auth-header p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* FORM GROUPS */
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    color: gold;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 12px;
+    color: #e5e5e5;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.input-group input::placeholder {
+    color: #666;
+}
+
+.input-group input:focus {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,215,0,0.4);
+    box-shadow: 0 0 15px rgba(255,215,0,0.1);
+}
+
+.input-group .password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: gold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.3s;
+    margin-top: 7px;
+}
+
+.input-group .password-toggle:hover {
+    color: #ffd700;
+}
+
+/* BUTTONS */
+.btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, gold, #ffd700);
+    color: black;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* TOGGLE BUTTONS */
+.toggle-section {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,215,0,0.1);
+}
+
+.toggle-text {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.toggle-btn {
+    background: transparent;
+    border: none;
+    color: gold;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    text-decoration: underline;
+    transition: color 0.3s;
+    margin-left: 5px;
+}
+
+.toggle-btn:hover {
+    color: #ffd700;
+}
+
+/* FLASH MESSAGES */
+.flash {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 13px;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.flash-success {
+    background: rgba(76, 175, 80, 0.2);
+    color: #90ee90;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.flash-error {
+    background: rgba(244, 67, 54, 0.2);
+    color: #ff6b6b;
+    border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+/* FORM SWITCH */
+.form-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+form {
+    transition: all 0.3s ease;
+    opacity: 1;
+    max-height: 800px;
+}
+
+form.hidden {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* FOOTER */
+.auth-footer {
+    text-align: center;
+    color: #666;
+    font-size: 12px;
+    margin-top: 30px;
+    overflow: visible;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+.auth-footer a {
+    color: gold;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* FEATURES LIST */
+.features-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,215,0,0.1);
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.feature-item i {
+    color: gold;
+    margin-top: 2px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .auth-card {
+        padding: 40px 30px;
+    }
+
+    .auth-header h1 {
+        font-size: 24px;
+    }
+
+    .features-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-container {
+        padding: 20px 10px;
+    }
+
+    .auth-card {
+        padding: 30px 20px;
+    }
+
+    .auth-header h1 {
+        font-size: 22px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav-links {
+        gap: 10px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">⚖️ LawGyan AI</div>
+
+    <div class="nav-links">
+        <a href="/features">Features</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/faqs">FAQs</a>
+        <a href="/blog">Blog</a>
+        <a href="/about">About</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-container">
+    <div class="auth-container">
+        
+        <!-- AUTH CARD -->
+        <div class="auth-card">
+            
+            <!-- FORM WRAPPER -->
+            <div class="form-wrapper">
+
+                <!-- LOGIN FORM -->
+                <form method="POST" action="/login" id="loginForm" class="login-form">
+                    <div class="auth-header">
+                        <h1>Welcome <span>Back</span></h1>
+                        <p>Login to your LawGyan AI account</p>
+                    </div>
+
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                {% if category == 'success' or category == 'error' %}
+                                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" name="username" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div style="position: relative;">
+                            <input type="password" name="password" class="password-input" placeholder="Enter your password" required>
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Login</button>
+
+                    <div class="toggle-section">
+                        <span class="toggle-text">Don't have an account?</span>
+                        <button type="button" class="toggle-btn" onclick="switchForm()">Sign Up</button>
+                    </div>
+                </form>
+
+                <!-- SIGNUP FORM -->
+                <form method="POST" action="/signup" id="signupForm" class="signup-form hidden">
+                    <div class="auth-header">
+                        <h1>Join <span>LawGyan AI</span></h1>
+                        <p>Create a new account to get started</p>
+                    </div>
+
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                {% if category == 'success' or category == 'error' %}
+                                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" name="fullname" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" name="username" placeholder="Choose a username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <div style="position: relative;">
+                            <input type="password" name="password" class="password-input" placeholder="Create a strong password" required>
+                            <i class="fas fa-eye password-toggle" onclick="togglePassword(this)"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">Create Account</button>
+
+                    <div class="toggle-section">
+                        <span class="toggle-text">Already have an account?</span>
+                        <button type="button" class="toggle-btn" onclick="switchForm()">Login</button>
+                    </div>
+                </form>
+
+            </div>
+
+            <!-- FEATURES LIST -->
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-gavel"></i>
+                    <span>Expert Legal Guidance</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-globe"></i>
+                    <span>8 Languages</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-microphone"></i>
+                    <span>Voice Input & Output</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-lock"></i>
+                    <span>100% Secure</span>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="auth-footer">
+                <p>&copy; 2026 LawGyan AI. All rights reserved. | <a href="/privacy">Privacy</a> | <a href="/terms">Terms</a></p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* SWITCH BETWEEN LOGIN AND SIGNUP */
+function switchForm() {
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    
+    loginForm.classList.toggle('hidden');
+    signupForm.classList.toggle('hidden');
+}
+
+/* TOGGLE PASSWORD VISIBILITY */
+function togglePassword(icon) {
+    const passwordInput = icon.previousElementSibling;
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+}
+
+/* PASSWORD VALIDATION FOR SIGNUP */
+document.getElementById('signupForm').addEventListener('submit', function(e) {
+    const password = this.querySelector('input[name="password"]').value;
+    
+    if (password.length < 6) {
+        e.preventDefault();
+        alert('❌ Password must be at least 6 characters long!');
+    }
+});
+</script>
+
+</body>
+</html>
+    if (signupPass.type === 'password') { signupPass.type = 'text'; toggleSignup.classList.replace('fa-eye','fa-eye-slash'); }
+    else { signupPass.type = 'password'; toggleSignup.classList.replace('fa-eye-slash','fa-eye'); }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+
+# Indian Penal Code (IPC) - Selected Sections
+
+## Chapter I: General Provisions
+
+### Section 1: Title, extent and commencement
+This Code may be called the Indian Penal Code, and extends to the whole of India except the State of Jammu and Kashmir.
+
+### Section 2: Punishment and confinement
+Whoever, being legally bound by oath or legal obligation to state the truth, makes any statement which is false and which he knows or believes to be false or does not believe to be true, is said to give false evidence.
+
+## Chapter III: General Exceptions
+
+### Section 84: Act of a person who, at the time of doing it by reason of unsoundness of mind
+Nothing is an offence which is committed by a person who, at the time of doing it, by reason of unsoundness of mind, is incapable of knowing either the nature of the act, or that he is doing what is either wrong or contrary to law.
+
+### Section 86: Act of a person under twelve years of age
+Nothing is an offence by reason of any harm which it may cause to a person above eighteen years of age, who has given his consent in writing to suffer that harm, or who has consented to take the risk of that harm.
+
+## Chapter IXA: Theft and Related Offences
+
+### Section 378: Theft
+Whoever, intending to take dishonestly any movable property out of the possession of any person without that person's consent, moves that property in order to such taking, is said to commit theft.
+
+### Section 379: Punishment for theft
+Whoever commits theft shall be punished with imprisonment of either description for a term which may extend to three years, or with fine which may extend to five hundred rupees, or with both.
+
+### Section 380: Theft in a dwelling house or building, etc
+Whoever commits theft in any building which is a dwelling-house or the building appurtenant to or within the curtilage of a dwelling-house, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.
+
+### Section 406: Criminal breach of trust
+Whoever, being in any manner entrusted with property, or with any dominion over property, in his capacity of a public servant or in the way of his business as a banker, merchant, factor, broker, attorney or agent, commits criminal breach of trust in respect of that property, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.
+
+### Section 420: Cheating and dishonestly inducing delivery of property
+Whoever cheats and by means of the cheating dishonestly induces the person deceived to deliver any property to any person, or to make, alter or destroy the whole or any part of a valuable security, or anything which is signed or sealed, and which is capable of being converted into a valuable security, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine.
+
+## Chapter XVI: Of Offences Relating to Elections - Omitted
+
+## Chapter XVII: Of Offences Relating to Coins and Seals
+
+### Section 489A: Counterfeited coin
+Whoever counterfeits, or knowingly makes, or knowingly uses or transports, or knowingly has in his custody or possession, any coin, intending that he or any other person shall use or employ, or shall offer, dispose of, or put off such coin as genuine, shall be punished with imprisonment of either description for a term which may extend to seven years, and shall also be liable to fine not exceeding one thousand rupees.
+
+## Chapter XX: Of Offences Relating to Religion
+
+### Section 295: Injuring or defiling place of worship with intent to insult the religion of any class
+Whoever destroys, damages or defiles any place of worship, or any object held sacred by any class of persons with the intention of thereby insulting the religion of any class of persons, or knowing that any class of persons hold it sacred, shall be punished with imprisonment of either description for a term which may extend to two years, or with fine which may extend to five hundred rupees, or with both.
+
+### Section 298: Uttering words, etc., with deliberate intent to wound the religious feelings of any person
+Whoever, with the deliberate intention of wounding the religious feelings of any person, utters any word, makes any sound or gesture, or exhibits any object, intending or knowing that such word, sound, gesture or object will be heard or seen by that person, or leaves any word, sound, gesture or object with the intention that it shall be heard, seen or known by that person, shall be punished with simple imprisonment for a term which may extend to three months, or with fine which may extend to two hundred and fifty rupees, or with both.
+
+## Chapter XXI: Of Offences Relating to Elections
+
+### Section 171: Definitions
+For the purposes of this Code, the following definitions shall apply in this Chapter:
+
+(a) "candidate" means a person who, being qualified under any law for the time being in force or under any constitutional law, is duly nominated as a candidate, or who is deemed to be

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works - LawGyan AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0b0b0b;
+    color: #e5e5e5;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid rgba(255,215,0,0.1);
+}
+
+.logo {
+    font-weight: bold;
+    color: gold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: gold;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.login {
+    background: transparent;
+    color: white;
+    border: 1px solid #ccc;
+}
+
+.login:hover {
+    border-color: gold;
+    color: gold;
+}
+
+.start {
+    background: gold;
+    color: black;
+    font-weight: 600;
+}
+
+.start:hover {
+    background: #ffd700;
+}
+
+/* PAGE HEADER */
+.page-header {
+    text-align: center;
+    padding: 60px 40px 40px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.page-header h1 span {
+    color: gold;
+}
+
+.page-header p {
+    font-size: 16px;
+    color: #aaa;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* STEPS CONTAINER */
+.steps-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 40px;
+}
+
+.step {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 50px;
+    align-items: flex-start;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, gold, #ffd700);
+    color: black;
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.step-content h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: gold;
+}
+
+.step-content p {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.step-content ul {
+    margin-top: 12px;
+    margin-left: 20px;
+    color: #aaa;
+}
+
+.step-content li {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.arrow {
+    text-align: center;
+    color: gold;
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+/* CODE EXAMPLE */
+.code-example {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.code-example p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.code-example code {
+    color: #90ee90;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+}
+
+/* FEATURES HIGHLIGHT */
+.highlight-section {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 15px;
+    padding: 40px;
+    margin-top: 60px;
+    text-align: center;
+}
+
+.highlight-section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: gold;
+}
+
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.highlight-item {
+    background: rgba(255,255,255,0.02);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,215,0,0.1);
+}
+
+.highlight-item .icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.highlight-item h4 {
+    color: gold;
+    margin-bottom: 8px;
+}
+
+.highlight-item p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid rgba(255,215,0,0.1);
+    margin-top: 60px;
+    color: #666;
+    font-size: 13px;
+}
+
+.footer a {
+    color: gold;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo" onclick="window.location.href='/'">⚖️ LawGyan AI</div>
+
+    <div class="nav-links">
+        <a href="/features">Features</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/faqs">FAQs</a>
+        <a href="/blog">Blog</a>
+        <a href="/about">About</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="btn login" onclick="window.location.href='/'">Home</button>
+        <button class="btn start" onclick="window.location.href='/chatbot'">Start Chat</button>
+    </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <h1>How <span>LawGyan AI</span> Works</h1>
+    <p>Simple, powerful, and accessible legal assistance at your fingertips. Here's how our AI technology works to help you.</p>
+</div>
+
+<!-- STEPS -->
+<div class="steps-container">
+    
+    <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+            <h3>Ask Your Legal Question</h3>
+            <p>Simply ask your legal question in plain language. You can type in English, Hindi, or any major Indian language. Our system understands natural language queries about:</p>
+            <ul>
+                <li>Criminal law and procedures</li>
+                <li>Civil disputes and contracts</li>
+                <li>Constitutional rights</li>
+                <li>Property and family law</li>
+                <li>Labor law and employment</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+            <h3>AI Analysis & Processing</h3>
+            <p>Our advanced AI engine processes your query using machine learning algorithms trained on:</p>
+            <ul>
+                <li>Complete Indian Constitution</li>
+                <li>IPC, CPC, CrPC and all major acts</li>
+                <li>10,000+ Supreme Court judgments</li>
+                <li>High Court decisions and precedents</li>
+                <li>Legal amendments and notifications</li>
+            </ul>
+            <div class="code-example">
+                <p>Algorithm Flow:</p>
+                <code>1. Parse Query → 2. Extract Keywords → 3. Search Database → 4. Analyze Context → 5. Generate Response</code>
+            </div>
+        </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+            <h3>Accurate Response Generation</h3>
+            <p>We generate a comprehensive response that includes:</p>
+            <ul>
+                <li>Direct answer to your query</li>
+                <li>Relevant legal provisions and sections</li>
+                <li>Case law and precedents</li>
+                <li>Step-by-step legal guidance</li>
+                <li>Links to applicable acts and rules</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+            <h3>Receive Instant Guidance</h3>
+            <p>Get your legal answer instantly with:</p>
+            <ul>
+                <li>Clear explanations in simple language</li>
+                <li>Applicable sections of laws</li>
+                <li>Possible legal remedies available</li>
+                <li>Next steps and action items</li>
+                <li>Links to related judgments</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<!-- HIGHLIGHT SECTION -->
+<div class="highlight-section">
+    <h2>Why Choose LawGyan AI?</h2>
+    <div class="highlight-grid">
+        <div class="highlight-item">
+            <div class="icon">⚡</div>
+            <h4>Instant Answers</h4>
+            <p>Get legal answers in seconds, not days. No waiting for consultations.</p>
+        </div>
+        <div class="highlight-item">
+            <div class="icon">📚</div>
+            <h4>Comprehensive</h4>
+            <p>Over 10,000 judgments and all major Indian laws included.</p>
+        </div>
+        <div class="highlight-item">
+            <div class="icon">🌍</div>
+            <h4>Multi-Language</h4>
+            <p>Ask and receive answers in your preferred Indian language.</p>
+        </div>
+        <div class="highlight-item">
+            <div class="icon">💰</div>
+            <h4>100% Free</h4>
+            <p>All features available for free. No hidden charges.</p>
+        </div>
+        <div class="highlight-item">
+            <div class="icon">🔒</div>
+            <h4>Secure</h4>
+            <p>Your queries and documents are completely confidential.</p>
+        </div>
+        <div class="highlight-item">
+            <div class="icon">🎓</div>
+            <h4>Educational</h4>
+            <p>Learn about laws and legal rights in simple language.</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>&copy; 2026 LawGyan AI. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features - LawGyan AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0b0b0b;
+    color: #e5e5e5;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid rgba(255,215,0,0.1);
+}
+
+.logo {
+    font-weight: bold;
+    color: gold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: gold;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.login {
+    background: transparent;
+    color: white;
+    border: 1px solid #ccc;
+}
+
+.login:hover {
+    border-color: gold;
+    color: gold;
+}
+
+.start {
+    background: gold;
+    color: black;
+    font-weight: 600;
+}
+
+.start:hover {
+    background: #ffd700;
+}
+
+/* PAGE HEADER */
+.page-header {
+    text-align: center;
+    padding: 60px 40px 40px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.page-header h1 span {
+    color: gold;
+}
+
+.page-header p {
+    font-size: 16px;
+    color: #aaa;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* FEATURES GRID */
+.features-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 40px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.feature-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 15px;
+    padding: 30px;
+    transition: all 0.3s;
+}
+
+.feature-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,215,0,0.4);
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: gold;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.feature-card p {
+    font-size: 14px;
+    color: #aaa;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid rgba(255,215,0,0.1);
+    margin-top: 60px;
+    color: #666;
+    font-size: 13px;
+}
+
+.footer a {
+    color: gold;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo" onclick="window.location.href='/'">⚖️ LawGyan AI</div>
+
+    <div class="nav-links">
+        <a href="/features">Features</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/faqs">FAQs</a>
+        <a href="/blog">Blog</a>
+        <a href="/about">About</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="btn login" onclick="window.location.href='/'">Home</button>
+        <button class="btn start" onclick="window.location.href='/chatbot'">Start Chat</button>
+    </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <h1>Powerful <span>Features</span> for Legal Excellence</h1>
+    <p>LawGyan AI brings cutting-edge technology to Indian legal practice. Explore our comprehensive features designed for law professionals and clients.</p>
+</div>
+
+<!-- FEATURES -->
+<div class="features-container">
+    <div class="features-grid">
+        
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>AI-Powered Legal Analysis</h3>
+            <p>Instant analysis of legal queries based on Indian Constitution, Acts, and landmark judgments. Get comprehensive legal insights in seconds.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Comprehensive Legal Database</h3>
+            <p>Access to Indian Penal Code, Civil Procedure Code, Criminal Procedure Code, and thousands of Supreme Court judgments and rulings.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🗣️</div>
+            <h3>Multi-Language Support</h3>
+            <p>Ask legal questions in Hindi, English, Tamil, Telugu, Kannada, Malayalam, Punjabi, and more. Get answers in your preferred language.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>PDF Document Analysis</h3>
+            <p>Upload legal documents, contracts, agreements, or acts. Get instant summaries, key clauses, and potential legal implications.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💼</div>
+            <h3>Case Law Research</h3>
+            <p>Search through landmark judgments, precedents, and case laws. Find relevant citations and legal arguments for your matters.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Real-Time Updates</h3>
+            <p>Stay updated with latest amendments, new acts, and important court rulings related to Indian law.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure & Confidential</h3>
+            <p>Your queries and documents are completely secure. We maintain strict confidentiality and don't share data with third parties.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Legal Document Generation</h3>
+            <p>Generate templates for common legal documents like agreements, complaints, petitions, and more based on your requirements.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Expert Guidance</h3>
+            <p>Get step-by-step guidance on legal procedures, filing processes, and remedies available under Indian law.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Completely Free</h3>
+            <p>All features are available for free. No hidden charges, no premium memberships. Legal assistance for everyone.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚖️</div>
+            <h3>Constitution & Fundamental Rights</h3>
+            <p>Understand your fundamental rights and constitutional provisions. Get clarity on constitutional protections and remedies.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Legal Precedent Discovery</h3>
+            <p>Discover relevant case precedents and rulings that apply to your legal situation. Save time on legal research.</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>&copy; 2026 LawGyan AI. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Virtual Environment
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Environment Variables
+.env
+
+# Database Files
+*.db
+*.sqlite3
+
+# Uploads
+uploads/*
+
+# RAG Cache
+rag_cache/
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# OS Files
+.DS_Store
+Thumbs.db

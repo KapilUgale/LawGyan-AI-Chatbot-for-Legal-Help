@@ -1,0 +1,48 @@
+| **Topic / User Query**               | **Relevant Law / PDF**                                                                              | **Example Actions Your AI Can Suggest**                                                                              |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Harassment / Teasing / Stalking**  | Bharatiya Nyaya Sanhita (Criminal Law), IT Act 2000, Protection of Women from Domestic Violence Act | File FIR at local police, collect evidence (messages/photos), approach magistrate if urgent, consult lawyer          |
+| **Domestic Violence**                | Protection of Women from Domestic Violence Act                                                      | File complaint at police or Protection Officer, seek restraining order, legal aid for court petition                 |
+| **Cybercrime / Online Harassment**   | IT Act 2000, CERT-In guidelines                                                                     | Report to police cyber cell, preserve screenshots, lodge complaint online via cybercrime portal                      |
+| **Property Disputes / Encroachment** | Transfer of Property Act, Civil Procedure Code                                                      | Serve legal notice, file civil suit, consult property lawyer                                                         |
+| **Contract Disputes**                | Indian Contract Act, 1872                                                                           | Review contract, send legal notice, negotiate settlement, file civil case if necessary                               |
+| **Consumer Complaints**              | Consumer Protection Act 2019                                                                        | File complaint with Consumer Forum, approach State/ District Commission, submit evidence of defective goods/services |
+| **Divorce / Marriage Issues**        | Hindu Marriage Act, Special Marriage Act                                                            | Consult family lawyer, file petition for divorce/maintenance/custody in family court                                 |
+| **Child Custody / Adoption**         | Hindu Adoption & Maintenance Act, Juvenile Justice Act                                              | File petition in family court, contact child welfare committee                                                       |
+| **Workplace Issues / Harassment**    | Sexual Harassment of Women at Workplace Act, Industrial Disputes Act                                | Report to internal complaint committee, file complaint with labor authorities, legal notice for termination disputes |
+| **Neighbour / Civil Nuisance**       | Civil Procedure Code, Local municipal laws                                                          | Attempt mediation, send legal notice, file civil suit for injunction/damages                                         |
+| **Financial / Tax Disputes**         | Income Tax Act, GST Act, FEMA                                                                       | File grievance with IT department / GST authorities, consult tax lawyer                                              |
+| **Intellectual Property (IP)**       | Copyright Act, Trademark Act, Patent Act                                                            | Send cease & desist notice, file complaint at IP tribunal, register IP rights                                        |
+| **Environmental / Pollution Issues** | Environment Protection Act, Air & Water Acts                                                        | File complaint with Pollution Control Board, approach green tribunal, document evidence                              |
+| **Election / Governance Complaints** | Representation of the People Act, RTI Act                                                           | File complaint with election commission, submit RTI request, legal aid if ignored                                    |
+| **Human Rights Violations**          | Constitution of India (Fundamental Rights), NHRC guidelines                                         | File complaint with NHRC/State HRC, approach local police, consult human rights lawyer                               |
+| **Emergency / Urgent Legal Action**  | Criminal Procedure Code, Domestic Violence Act                                                      | File urgent FIR, seek protection orders, approach magistrate for interim orders                                      |
+
+
+
+
+
+Legal Q/A workflow
+
+
+[ User asks legal question ]
+             |
+             v
+[ AI detects topic / category ]
+  (e.g., Harassment, Property, Consumer, Family)
+             |
+             v
+[ AI fetches relevant law / PDF reference ]
+  (e.g., Criminal Law, IT Act, Consumer Protection Act)
+             |
+             v
+[ AI generates suggested legal actions ]
+  - Step 1: File complaint / FIR / legal notice
+  - Step 2: Collect evidence
+  - Step 3: Approach relevant authority / court
+  - Step 4: Consult licensed lawyer
+             |
+             v
+[ Append legal disclaimer ]
+  "For informational purposes only. Consult a licensed lawyer."
+             |
+             v

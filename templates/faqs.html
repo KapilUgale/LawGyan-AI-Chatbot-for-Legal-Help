@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQs - LawGyan AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0b0b0b;
+    color: #e5e5e5;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid rgba(255,215,0,0.1);
+}
+
+.logo {
+    font-weight: bold;
+    color: gold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: gold;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.login {
+    background: transparent;
+    color: white;
+    border: 1px solid #ccc;
+}
+
+.login:hover {
+    border-color: gold;
+    color: gold;
+}
+
+.start {
+    background: gold;
+    color: black;
+    font-weight: 600;
+}
+
+.start:hover {
+    background: #ffd700;
+}
+
+/* PAGE HEADER */
+.page-header {
+    text-align: center;
+    padding: 60px 40px 40px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.page-header h1 span {
+    color: gold;
+}
+
+.page-header p {
+    font-size: 16px;
+    color: #aaa;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* FAQ CONTAINER */
+.faq-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+.faq-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.faq-item:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,215,0,0.4);
+}
+
+.faq-question {
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.03);
+    user-select: none;
+}
+
+.faq-question h3 {
+    font-size: 16px;
+    color: gold;
+    margin: 0;
+}
+
+.faq-toggle {
+    font-size: 20px;
+    color: gold;
+    transition: transform 0.3s;
+}
+
+.faq-item.active .faq-toggle {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    padding: 0 20px 20px;
+}
+
+.faq-answer p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.faq-answer ul {
+    margin-left: 20px;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.faq-answer li {
+    margin-bottom: 8px;
+}
+
+.faq-answer strong {
+    color: gold;
+}
+
+/* CATEGORIES */
+.faq-categories {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    padding: 8px 16px;
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 20px;
+    background: transparent;
+    color: #ccc;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: gold;
+    color: black;
+    border-color: gold;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid rgba(255,215,0,0.1);
+    margin-top: 60px;
+    color: #666;
+    font-size: 13px;
+}
+
+.footer a {
+    color: gold;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo" onclick="window.location.href='/'">⚖️ LawGyan AI</div>
+
+    <div class="nav-links">
+        <a href="/features">Features</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/faqs">FAQs</a>
+        <a href="/blog">Blog</a>
+        <a href="/about">About</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="btn login" onclick="window.location.href='/'">Home</button>
+        <button class="btn start" onclick="window.location.href='/chatbot'">Start Chat</button>
+    </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <h1>Frequently Asked <span>Questions</span></h1>
+    <p>Find answers to common questions about LawGyan AI and how it can help with your legal needs.</p>
+</div>
+
+<!-- FAQS -->
+<div class="faq-container">
+    
+    <div class="faq-item active">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>What is LawGyan AI?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>LawGyan AI is an advanced artificial intelligence system designed to provide instant legal assistance based on Indian law. It analyzes legal queries and provides comprehensive answers with relevant sections, case laws, and guidance.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>Is LawGyan AI a substitute for a lawyer?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>LawGyan AI provides general legal information and guidance based on Indian law. While it can help you understand legal concepts and procedures, <strong>it is not a substitute for professional legal advice</strong>. For specific legal matters, court representation, or complex cases, always consult with a qualified lawyer.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>Is the service completely free?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>Yes! LawGyan AI is completely free. All features including legal research, document analysis, and guidance are available at no cost. There are no hidden charges or premium memberships. We believe legal assistance should be accessible to everyone.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>What languages does LawGyan AI support?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>LawGyan AI supports multiple languages including English, Hindi, Tamil, Telugu, Kannada, Malayalam, Punjabi, and Gujarati. You can ask questions in your preferred language and receive answers in the same language.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>Can I upload legal documents?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>Yes! You can upload PDF documents including contracts, agreements, court orders, acts, and other legal documents. Our AI will analyze them and provide summaries, identify key clauses, highlight potential issues, and explain their legal implications.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>Is my data secure and confidential?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>Absolutely. All your queries and uploaded documents are completely secure and confidential. We use encryption and follow strict data protection policies. Your information is never shared with third parties or used for any purpose other than providing you assistance.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>What topics can I ask about?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>You can ask about various legal topics including:</p>
+            <ul>
+                <li>Criminal law and procedures</li>
+                <li>Civil law and disputes</li>
+                <li>Constitutional rights and provisions</li>
+                <li>Family law and marriage</li>
+                <li>Property and real estate law</li>
+                <li>Labour and employment law</li>
+                <li>Business and corporate law</li>
+                <li>Consumer protection laws</li>
+                <li>Taxation and GST</li>
+                <li>And more!</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>How accurate is the information provided?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>Our AI is trained on authentic sources including the Indian Constitution, all major acts, Supreme Court judgments, and High Court decisions. However, law is complex and subject to interpretation. Always verify important information and consult a lawyer for critical matters.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>Can I search for specific judgments or case laws?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>Yes! You can search for Supreme Court judgments, High Court decisions, and landmark rulings. You can search by case name, year, legal principle, or specific issues. Our database includes over 10,000 important judgments.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>Do you provide document templates?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>Yes! LawGyan AI can generate customized templates for common legal documents like agreements, complaints, petitions, notices, and more based on your specific requirements. These templates are based on legal standards and can be modified as needed.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)">
+            <h3>How do I report an error or provide feedback?</h3>
+            <span class="faq-toggle">▼</span>
+        </div>
+        <div class="faq-answer">
+            <p>We welcome your feedback! If you find any errors or have suggestions for improvement, please contact us through our feedback form or email us at contact@lawgyan.in. Your feedback helps us improve our service.</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>&copy; 2026 LawGyan AI. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
+</div>
+
+<script>
+function toggleFAQ(element) {
+    const faqItem = element.parentElement;
+    
+    // Close all other FAQs
+    document.querySelectorAll('.faq-item').forEach(item => {
+        if (item !== faqItem) {
+            item.classList.remove('active');
+        }
+    });
+    
+    // Toggle current FAQ
+    faqItem.classList.toggle('active');
+}
+</script>
+
+</body>
+</html>

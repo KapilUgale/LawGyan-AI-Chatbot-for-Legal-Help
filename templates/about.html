@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - LawGyan AI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0b0b0b;
+    color: #e5e5e5;
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    border-bottom: 1px solid rgba(255,215,0,0.1);
+}
+
+.logo {
+    font-weight: bold;
+    color: gold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #ccc;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: gold;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.login {
+    background: transparent;
+    color: white;
+    border: 1px solid #ccc;
+}
+
+.login:hover {
+    border-color: gold;
+    color: gold;
+}
+
+.start {
+    background: gold;
+    color: black;
+    font-weight: 600;
+}
+
+.start:hover {
+    background: #ffd700;
+}
+
+/* PAGE HEADER */
+.page-header {
+    text-align: center;
+    padding: 60px 40px 40px;
+}
+
+.page-header h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.page-header h1 span {
+    color: gold;
+}
+
+.page-header p {
+    font-size: 16px;
+    color: #aaa;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* CONTENT CONTAINER */
+.content {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 40px;
+}
+
+.section {
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 28px;
+    color: gold;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255,215,0,0.2);
+}
+
+.section p {
+    color: #aaa;
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.section ul {
+    margin-left: 20px;
+    color: #aaa;
+}
+
+.section li {
+    margin-bottom: 12px;
+}
+
+/* MISSION SECTION */
+.mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.mission-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+
+.mission-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.mission-card h3 {
+    color: gold;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.mission-card p {
+    font-size: 13px;
+    color: #aaa;
+}
+
+/* TEAM SECTION */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.team-member {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.team-member:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,215,0,0.4);
+    transform: translateY(-5px);
+}
+
+.team-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, gold, #ffd700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 32px;
+}
+
+.team-member h3 {
+    color: gold;
+    margin-bottom: 5px;
+}
+
+.team-member .role {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.team-member p {
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* STATS SECTION */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.stat-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.stat-number {
+    font-size: 32px;
+    color: gold;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* CTA SECTION */
+.cta-section {
+    background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(255,215,0,0.05));
+    border: 1px solid rgba(255,215,0,0.2);
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 60px;
+}
+
+.cta-section h2 {
+    font-size: 28px;
+    color: gold;
+    margin-bottom: 15px;
+}
+
+.cta-section p {
+    color: #aaa;
+    margin-bottom: 25px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    display: inline-block;
+    background: gold;
+    color: black;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin: 0 10px;
+}
+
+.cta-button:hover {
+    background: #ffd700;
+    transform: translateY(-3px);
+}
+
+.cta-button.secondary {
+    background: transparent;
+    border: 2px solid gold;
+    color: gold;
+}
+
+.cta-button.secondary:hover {
+    background: rgba(255,215,0,0.1);
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid rgba(255,215,0,0.1);
+    margin-top: 60px;
+    color: #666;
+    font-size: 13px;
+}
+
+.footer a {
+    color: gold;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 32px;
+    }
+    
+    .section-title {
+        font-size: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo" onclick="window.location.href='/'">⚖️ LawGyan AI</div>
+
+    <div class="nav-links">
+        <a href="/features">Features</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/faqs">FAQs</a>
+        <a href="/blog">Blog</a>
+        <a href="/about">About</a>
+    </div>
+
+    <div class="nav-actions">
+        <button class="btn login" onclick="window.location.href='/'">Home</button>
+        <button class="btn start" onclick="window.location.href='/chatbot'">Start Chat</button>
+    </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+    <h1>About <span>LawGyan AI</span></h1>
+    <p>Making legal knowledge accessible to everyone. Empowering India through AI-powered legal assistance.</p>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+    
+    <!-- OUR STORY -->
+    <div class="section">
+        <h2 class="section-title">Our Story</h2>
+        <p>LawGyan AI was founded with a simple mission: <strong>Make legal assistance accessible and affordable for everyone in India.</strong></p>
+        <p>We recognized that most Indians lack access to proper legal guidance due to high costs and limited availability of lawyers. Many people don't understand their rights or procedures to protect them. This gap in legal literacy and accessibility inspired us to create LawGyan AI.</p>
+        <p>By combining cutting-edge artificial intelligence with comprehensive Indian legal knowledge, we've built a platform that provides instant, accurate, and free legal assistance to anyone with internet access.</p>
+    </div>
+
+    <!-- OUR MISSION & VISION -->
+    <div class="section">
+        <h2 class="section-title">Our Mission & Vision</h2>
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="mission-icon">🎯</div>
+                <h3>Mission</h3>
+                <p>To democratize legal knowledge and empower every Indian citizen with instant access to legal guidance, case laws, and constitutional rights.</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">🌟</div>
+                <h3>Vision</h3>
+                <p>To create a world where legal assistance is accessible to everyone, regardless of economic status or geographic location.</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">💡</div>
+                <h3>Core Value</h3>
+                <p>We believe justice shouldn't be a luxury. Legal knowledge and guidance should be free, accurate, and available to all.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHAT WE OFFER -->
+    <div class="section">
+        <h2 class="section-title">What We Offer</h2>
+        <ul>
+            <li><strong>AI-Powered Legal Analysis:</strong> Instant analysis of legal queries based on Indian laws</li>
+            <li><strong>Comprehensive Database:</strong> Over 10,000 Supreme Court judgments and landmark rulings</li>
+            <li><strong>Multi-Language Support:</strong> Available in 8+ Indian languages</li>
+            <li><strong>Document Analysis:</strong> Upload and analyze legal documents, contracts, and agreements</li>
+            <li><strong>Case Law Research:</strong> Search through precedents and relevant judgments</li>
+            <li><strong>Legal Guidance:</strong> Step-by-step guidance on procedures and remedies</li>
+            <li><strong>Document Generation:</strong> Create legal documents and templates automatically</li>
+            <li><strong>100% Free:</strong> All features available at no cost</li>
+        </ul>
+    </div>
+
+    <!-- WHY CHOOSE US -->
+    <div class="section">
+        <h2 class="section-title">Why Choose LawGyan AI?</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Judgments</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">8+</div>
+                <div class="stat-label">Languages</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Available</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OUR TEAM -->
+    <div class="section">
+        <h2 class="section-title">Our Team</h2>
+        <p>LawGyan AI is built by a passionate team of lawyers, software engineers, and legal experts dedicated to making law accessible to all.</p>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="team-avatar">⚖️</div>
+                <h3>Legal Experts</h3>
+                <div class="role">Law Professionals</div>
+                <p>Ensuring accuracy and relevance of all legal information in our database.</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">💻</div>
+                <h3>AI Engineers</h3>
+                <div class="role">ML & AI Specialists</div>
+                <p>Building intelligent systems to understand and analyze legal queries.</p>
+            </div>
+            <div class="team-member">
+                <div class="team-avatar">🔍</div>
+                <h3>Researchers</h3>
+                <div class="role">Data Scientists</div>
+                <p>Continuously improving accuracy and expanding our legal knowledge base.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TECHNOLOGY -->
+    <div class="section">
+        <h2 class="section-title">Our Technology</h2>
+        <p>LawGyan AI leverages advanced technologies to provide accurate legal assistance:</p>
+        <ul>
+            <li><strong>Natural Language Processing:</strong> Understand legal queries in natural language</li>
+            <li><strong>Machine Learning:</strong> Continuous learning from vast legal databases</li>
+            <li><strong>Deep Learning:</strong> Context-aware analysis of legal documents</li>
+            <li><strong>Semantic Search:</strong> Find relevant case laws and precedents instantly</li>
+            <li><strong>Information Retrieval:</strong> Access to comprehensive legal databases</li>
+            <li><strong>Knowledge Graphs:</strong> Understanding relationships between legal concepts</li>
+        </ul>
+    </div>
+
+    <!-- COMMITMENT -->
+    <div class="section">
+        <h2 class="section-title">Our Commitment</h2>
+        <ul>
+            <li><strong>Accuracy:</strong> All information is based on authentic legal sources</li>
+            <li><strong>Accessibility:</strong> Free access for everyone, always</li>
+            <li><strong>Confidentiality:</strong> Your data is secure and never shared</li>
+            <li><strong>Transparency:</strong> Clear about capabilities and limitations</li>
+            <li><strong>Continuous Improvement:</strong> Regular updates with new laws and judgments</li>
+            <li><strong>User-Centric:</strong> Design decisions driven by user needs</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- CTA SECTION -->
+<div class="cta-section">
+    <h2>Ready to Access Legal Guidance?</h2>
+    <p>Start using LawGyan AI today to get instant answers to your legal questions. All features are completely free and available 24/7.</p>
+    <a href="/chatbot" class="cta-button">Start Chatting Now</a>
+    <a href="/features" class="cta-button secondary">Explore Features</a>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>&copy; 2026 LawGyan AI. All rights reserved. | <a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a></p>
+</div>
+
+</body>
+</html>

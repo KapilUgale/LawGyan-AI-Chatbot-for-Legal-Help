@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LawGyan AI - Legal Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="/static/translator.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Roboto", sans-serif;
+            background: #0b0b0b;
+            color: #e5e5e5;
+            height: 100vh;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background: rgba(255,255,255,0.03);
+            border-right: 1px solid rgba(255,215,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 20px 0;
+            transition: transform 0.3s;
+        }
+
+        .sidebar.collapsed {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,215,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            color: gold;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .new-chat-btn {
+            width: 90%;
+            margin: 0 auto;
+            padding: 12px;
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: black;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .new-chat-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+
+        /* CHAT HISTORY */
+        .chat-history {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 10px;
+        }
+
+        .history-title {
+            padding: 10px 15px;
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .chat-item {
+            padding: 12px 15px;
+            margin: 5px 5px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-item:hover {
+            background: rgba(255,215,0,0.15);
+            border-color: rgba(255,215,0,0.3);
+        }
+
+        .chat-item.active {
+            background: rgba(255,215,0,0.2);
+            border-color: gold;
+        }
+
+        .chat-item-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 13px;
+        }
+
+        .chat-item-actions {
+            display: none;
+            gap: 5px;
+        }
+
+        .chat-item:hover .chat-item-actions {
+            display: flex;
+        }
+
+        .chat-item-btn {
+            background: transparent;
+            border: none;
+            color: gold;
+            cursor: pointer;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+
+        .chat-item-btn:hover {
+            color: #ffd700;
+        }
+
+        /* BOTTOM NAVIGATION */
+        .sidebar-bottom {
+            border-top: 1px solid rgba(255,215,0,0.1);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .bottom-nav-item {
+            padding: 10px 15px;
+            background: rgba(255,215,0,0.1);
+            border: 1px solid rgba(255,215,0,0.2);
+            color: gold;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .bottom-nav-item:hover {
+            background: rgba(255,215,0,0.2);
+            border-color: rgba(255,215,0,0.4);
+        }
+
+        .bottom-nav-item i {
+            font-size: 14px;
+        }
+
+        /* FAQ ITEMS */
+        .faq-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 10px;
+            margin: 5px 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            background: rgba(255,215,0,0.1);
+            border-color: rgba(255,215,0,0.4);
+        }
+
+        .faq-question {
+            padding: 12px 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: gold;
+            user-select: none;
+        }
+
+        .faq-question-text {
+            flex: 1;
+        }
+
+        .faq-toggle {
+            color: #999;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+            color: gold;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+            padding: 0 15px;
+            color: #ccc;
+            font-size: 12px;
+            line-height: 1.5;
+            border-top: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 12px 15px;
+        }
+
+        .faq-category {
+            display: inline-block;
+            background: rgba(255,215,0,0.15);
+            color: gold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            margin-top: 8px;
+        }
+
+        /* MAIN CONTENT */
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* TOP NAVBAR */
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            border-bottom: 1px solid rgba(255,215,0,0.1);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .toggle-sidebar-btn {
+            background: transparent;
+            border: none;
+            color: gold;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .session-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: gold;
+        }
+
+        .language-select {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,215,0,0.2);
+            color: #e5e5e5;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .language-select:focus {
+            outline: none;
+            border-color: gold;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(255,215,0,0.1);
+            border-radius: 8px;
+        }
+
+        .user-info span {
+            font-size: 13px;
+        }
+
+        /* CONTENT WRAPPER */
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            gap: 0;
+            overflow: hidden;
+        }
+
+        /* CHAT AREA */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* CHAT CONTAINER */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* NOTES PANEL */
+        .notes-panel {
+            width: 320px;
+            background: rgba(255,255,255,0.03);
+            border-left: 1px solid rgba(255,215,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: width 0.3s;
+        }
+
+        .notes-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255,215,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notes-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: gold;
+        }
+
+        .notes-toggle-btn {
+            background: transparent;
+            border: none;
+            color: gold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .notes-toggle-btn:hover {
+            color: #ffd700;
+        }
+
+        .notes-content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .notes-textarea {
+            flex: 1;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 10px;
+            color: #e5e5e5;
+            font-size: 13px;
+            font-family: "Roboto", sans-serif;
+            outline: none;
+            resize: none;
+            transition: all 0.3s;
+        }
+
+        .notes-textarea:focus {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,215,0,0.4);
+            box-shadow: 0 0 15px rgba(255,215,0,0.1);
+        }
+
+        .notes-textarea::placeholder {
+            color: #666;
+        }
+
+        .notes-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .notes-btn {
+            padding: 10px 15px;
+            background: rgba(255,215,0,0.2);
+            border: 1px solid rgba(255,215,0,0.3);
+            color: gold;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .notes-btn:hover {
+            background: rgba(255,215,0,0.3);
+            border-color: rgba(255,215,0,0.5);
+            transform: translateY(-2px);
+        }
+
+        .notes-btn.danger {
+            background: rgba(255, 100, 100, 0.2);
+            border-color: rgba(255, 100, 100, 0.3);
+            color: #ff6464;
+        }
+
+        .notes-btn.danger:hover {
+            background: rgba(255, 100, 100, 0.3);
+            border-color: rgba(255, 100, 100, 0.5);
+        }
+
+        .notes-char-count {
+            font-size: 11px;
+            color: #999;
+            text-align: right;
+            padding: 0 5px;
+        }
+
+        .notes-panel.collapsed {
+            width: 0;
+            border-left: none;
+            overflow: hidden;
+        }
+
+        .message {
+            display: flex;
+            gap: 10px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.ai {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            word-wrap: break-word;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: black;
+            border-radius: 14px 5px 14px 14px;
+        }
+
+        .message.ai .message-content {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,215,0,0.2);
+            color: #e5e5e5;
+            border-radius: 5px 14px 14px 14px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .message-actions button {
+            background: transparent;
+            border: none;
+            color: gold;
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .message-actions button:hover {
+            color: #ffd700;
+        }
+
+        /* INTENT BADGE */
+        .intent-badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #ffd700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+            margin-right: 8px;
+            transition: all 0.3s;
+        }
+
+        .intent-badge:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        .intent-badge.legal_question {
+            background: rgba(100, 150, 255, 0.15);
+            border-color: rgba(100, 150, 255, 0.3);
+            color: #6496ff;
+        }
+
+        .intent-badge.document_analysis {
+            background: rgba(150, 255, 100, 0.15);
+            border-color: rgba(150, 255, 100, 0.3);
+            color: #96ff64;
+        }
+
+        .intent-badge.complaint_drafting {
+            background: rgba(255, 150, 100, 0.15);
+            border-color: rgba(255, 150, 100, 0.3);
+            color: #ff9664;
+        }
+
+        .intent-badge.legal_process {
+            background: rgba(200, 150, 255, 0.15);
+            border-color: rgba(200, 150, 255, 0.3);
+            color: #c896ff;
+        }
+
+        .intent-badge.general_conversation {
+            background: rgba(150, 200, 255, 0.15);
+            border-color: rgba(150, 200, 255, 0.3);
+            color: #96c8ff;
+        }
+
+        /* FILE PREVIEW */
+        .file-preview {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 10px;
+            margin: 10px 0;
+            align-items: center;
+        }
+
+        .file-item {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255,215,0,0.1);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .file-item i {
+            color: gold;
+        }
+
+        /* INPUT AREA */
+        .input-area {
+            padding: 20px 25px;
+            border-top: 1px solid rgba(255,215,0,0.1);
+            background: rgba(255,255,255,0.01);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+        }
+
+        .file-upload-btn {
+            background: transparent;
+            border: 1px solid rgba(255,215,0,0.3);
+            color: gold;
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload-btn:hover {
+            background: rgba(255,215,0,0.15);
+            border-color: rgba(255,215,0,0.5);
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .input-field {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 12px;
+            color: #e5e5e5;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+            resize: none;
+            max-height: 100px;
+        }
+
+        .message-input:focus {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,215,0,0.4);
+            box-shadow: 0 0 15px rgba(255,215,0,0.1);
+        }
+
+        .message-input::placeholder {
+            color: #666;
+        }
+
+        .send-btn {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: black;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* MODALS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 10px;
+            color: #e5e5e5;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: rgba(255,215,0,0.4);
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: black;
+        }
+
+        .modal-btn.secondary {
+            background: rgba(255,215,0,0.2);
+            color: gold;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* VOICE BUTTONS */
+        .voice-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .voice-btn {
+            background: rgba(255,215,0,0.2);
+            border: 1px solid rgba(255,215,0,0.3);
+            color: gold;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .voice-btn:hover {
+            background: rgba(255,215,0,0.3);
+        }
+
+        .voice-btn.recording {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,215,0,0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,215,0,0.5);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                height: 100vh;
+                z-index: 500;
+                width: 70%;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .chat-container {
+                padding: 15px 15px;
+            }
+
+            .input-area {
+                padding: 15px;
+            }
+
+            .notes-panel {
+                position: absolute;
+                right: 0;
+                top: 0;
+                height: 100%;
+                z-index: 300;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            }
+
+            .notes-panel.collapsed {
+                width: 0;
+            }
+
+            .content-wrapper {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">⚖️ LawGyan AI</div>
+            <button class="new-chat-btn" onclick="newChat()">
+                <i class="fas fa-plus"></i> New Chat
+            </button>
+        </div>
+
+        <!-- MY CHATS -->
+        <div id="my-chats" class="chat-history">
+            <div class="history-title">Today</div>
+            <div id="chatsList"></div>
+        </div>
+
+        <!-- SHARED CHATS (Hidden by default) -->
+        <div id="shared" class="chat-history" style="display: none;">
+            <div class="history-title">Shared with me</div>
+            <div id="sharedChatsList"></div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION (Fixed) -->
+        <div class="sidebar-bottom">
+            <button class="bottom-nav-item" onclick="showChatHistory()">
+                <i class="fas fa-comments"></i> My Chats
+            </button>
+            <button class="bottom-nav-item" onclick="showSharedChats()">
+                <i class="fas fa-share-alt"></i> Shared
+            </button>
+            <a href="/features" class="bottom-nav-item">
+                <i class="fas fa-star"></i> Features
+            </a>
+            <a href="/how-it-works" class="bottom-nav-item">
+                <i class="fas fa-book"></i> How It Works
+            </a>
+            <button class="bottom-nav-item" onclick="showFaqsSection()">
+                <i class="fas fa-question-circle"></i> FAQs
+            </button>
+            <a href="/blog" class="bottom-nav-item">
+                <i class="fas fa-newspaper"></i> Blog
+            </a>
+            <a href="/about" class="bottom-nav-item">
+                <i class="fas fa-info-circle"></i> About
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        
+        <!-- TOP NAVBAR -->
+        <div class="top-navbar">
+            <div class="navbar-left">
+                <button class="toggle-sidebar-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="session-title" id="sessionTitle">New Chat</div>
+            </div>
+            <div class="navbar-right">
+                <select class="language-select" id="languageSelect" onchange="handleLanguageChange()">
+                    <option value="en">🌍 English</option>
+                    <option value="hi">🇮🇳 हिंदी</option>
+                    <option value="mr">🇮🇳 मराठी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                    <option value="ka">ಕನ್ನಡ</option>
+                    <option value="ml">മലയാളം</option>
+                    <option value="pa">ਪੰਜਾਬੀ</option>
+                    <option value="gu">ગુજરાતી</option>
+                </select>
+
+                <button class="action-btn" title="Delete Chat" onclick="deleteCurrentChat()">
+                    <i class="fas fa-trash"></i>
+                </button>
+
+                <button class="action-btn" title="Share Chat" onclick="openShareModal()">
+                    <i class="fas fa-share"></i>
+                </button>
+
+                <div class="user-info">
+                    <i class="fas fa-user-circle" style="color: gold; font-size: 18px;"></i>
+                    <span id="userName">{{ user }}</span>
+                </div>
+
+                <a href="/logout" class="action-btn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- CHAT AREA -->
+        <div class="content-wrapper">
+            <div class="chat-area">
+                <!-- CHAT CONTAINER -->
+                <div class="chat-container" id="chatContainer"></div>
+
+                <!-- INPUT AREA -->
+                <div class="input-area">
+                    <!-- FILE PREVIEW -->
+                    <div id="filePreview" style="display: none;"></div>
+
+                    <div class="input-wrapper">
+                        <div class="file-upload-wrapper">
+                            <button class="file-upload-btn" onclick="document.getElementById('fileInput').click()">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <input type="file" id="fileInput" accept=".pdf,.txt,.docx,.jpg,.png,.jpeg" onchange="handleFileUpload(event)">
+                        </div>
+
+                        <div class="input-field">
+                            <textarea class="message-input" id="messageInput" placeholder="Type your legal question..." rows="1" onkeypress="handleKeyPress(event)"></textarea>
+                        </div>
+
+                        <div class="voice-container">
+                            <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceInput()">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="voice-btn" id="speakerBtn" onclick="toggleVoiceOutput()">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                        </div>
+
+                        <button class="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTES PANEL -->
+            <div class="notes-panel" id="notesPanel">
+                <div class="notes-header">
+                    <div class="notes-title">📝 Notes</div>
+                    <button class="notes-toggle-btn" onclick="toggleNotesPanel()" title="Collapse Notes">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="notes-content-area">
+                    <textarea class="notes-textarea" id="notesTextarea" placeholder="Write your notes here..."></textarea>
+                    <div class="notes-char-count" id="charCount">0 characters</div>
+                    <div class="notes-buttons">
+                        <button class="notes-btn" onclick="downloadNotesAsFile('word')">
+                            <i class="fas fa-file-word"></i> Download Word
+                        </button>
+                        <button class="notes-btn" onclick="downloadNotesAsFile('pdf')">
+                            <i class="fas fa-file-pdf"></i> Download PDF
+                        </button>
+                        <button class="notes-btn" onclick="showTemplatesModal()">
+                            <i class="fas fa-file-contract"></i> Templates
+                        </button>
+                        <button class="notes-btn" onclick="showFilesModal()">
+                            <i class="fas fa-folder"></i> Files
+                        </button>
+                        <button class="notes-btn danger" onclick="clearNotes()">
+                            <i class="fas fa-trash"></i> Clear Notes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHARE MODAL -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">Share Chat</div>
+            <input type="text" class="modal-input" id="shareUsername" placeholder="Enter username to share with">
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeShareModal()">Cancel</button>
+                <button class="modal-btn primary" onclick="shareChat()">Share</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPLATES MODAL -->
+    <div class="modal" id="templatesModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <span>📋 Legal Templates</span>
+                <button onclick="closeTemplatesModal()" style="background: none; border: none; color: gold; font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            
+            <div id="templatesContainer" style="max-height: 400px; overflow-y: auto;">
+                <div style="text-align: center; color: #999; padding: 40px 20px;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 32px; margin-bottom: 10px;"></i>
+                    <p>Loading templates...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPLATE FORM MODAL -->
+    <div class="modal" id="templateFormModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <span id="templateFormTitle">Generate Template</span>
+                <button onclick="closeTemplateFormModal()" style="background: none; border: none; color: gold; font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            
+            <form id="templateForm" onsubmit="submitTemplateForm(event)" style="display: flex; flex-direction: column; gap: 15px;">
+                <div id="templateFormFields"></div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" class="modal-btn secondary" onclick="closeTemplateFormModal()">Cancel</button>
+                    <button type="submit" class="modal-btn primary">Generate & Insert</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- RENAME MODAL -->
+    <div class="modal" id="renameModal">
+        <div class="modal-content">
+            <div class="modal-header">Rename Chat</div>
+            <input type="text" class="modal-input" id="renameChatInput" placeholder="Enter new name">
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeRenameModal()">Cancel</button>
+                <button class="modal-btn primary" onclick="renameChat()">Rename</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQs MODAL -->
+    <div class="modal" id="faqModal">
+        <div class="modal-content" style="max-width: 600px; max-height: 80vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div class="modal-header" style="margin: 0;">Legal FAQs</div>
+                <button onclick="closeFaqModal()" style="background: none; border: none; color: gold; font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            
+            <div style="margin-bottom: 15px; display: flex; gap: 10px;">
+                <input type="text" id="faqModalSearchInput" placeholder="Search FAQs..." 
+                    style="flex: 1; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.2); color: #e5e5e5; border-radius: 8px; font-size: 13px;" 
+                    onkeyup="searchFaqsModal()">
+                <select id="faqModalCategoryFilter" onchange="filterFaqsModal()" 
+                    style="padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.2); color: #e5e5e5; border-radius: 8px; font-size: 13px;">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+            
+            <div id="faqModalList"></div>
+        </div>
+    </div>
+
+    <!-- FILE UPLOAD MODAL -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">Upload Document</div>
+            <div style="margin: 20px 0;">
+                <input type="file" id="fileInput" accept=".pdf,.txt,.docx,.doc,.jpg,.jpeg,.png,.gif" style="padding: 10px; width: 100%; border: 2px dashed rgba(255,215,0,0.3); border-radius: 8px; background: rgba(255,255,255,0.02);">
+                <div style="font-size: 12px; color: #999; margin-top: 10px;">Supported: PDF, DOC, DOCX, TXT, JPG, PNG, GIF (Max 16MB)</div>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeUploadModal()">Cancel</button>
+                <button class="modal-btn primary" onclick="uploadDocument()">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FILES MODAL -->
+    <div class="modal" id="filesModal">
+        <div class="modal-content" style="max-width: 700px; max-height: 80vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div class="modal-header" style="margin: 0;">Uploaded Files</div>
+                <button onclick="closeFilesModal()" style="background: none; border: none; color: gold; font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            
+            <div id="filesListContainer" style="max-height: 500px; overflow-y: auto;">
+                <div style="text-align: center; color: #999; padding: 40px 20px;">
+                    <i class="fas fa-folder-open" style="font-size: 48px; margin-bottom: 10px;"></i>
+                    <p>No files uploaded yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSessionId = null;
+        let uploadedFiles = [];
+        let voiceOutputEnabled = false;
+
+        // INITIALIZE
+        window.addEventListener('load', () => {
+            initLanguage();
+            loadChatSessions();
+        });
+
+        // LANGUAGE FUNCTIONS
+        async function initLanguage() {
+            try {
+                const response = await fetch('/api/get-language');
+                const data = await response.json();
+                if (data.status === 'success') {
+                    const selector = document.getElementById('languageSelect');
+                    if (selector) {
+                        selector.value = data.language;
+                    }
+                }
+            } catch (error) {
+                console.error('Error initializing language:', error);
+            }
+        }
+
+        async function handleLanguageChange() {
+            const language = document.getElementById('languageSelect').value;
+            
+            // Show loading indicator
+            const selector = document.getElementById('languageSelect');
+            selector.disabled = true;
+            
+            try {
+                // Save language preference to backend
+                const saveResponse = await fetch('/api/set-language', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ language })
+                });
+                
+                if (saveResponse.ok) {
+                    // Using the new PageTranslator to change language and reload page
+                    if (typeof changeLanguage === 'function') {
+                        changeLanguage(language);
+                    } else {
+                        // Fallback: just reload page to apply language
+                        window.location.reload();
+                    }
+                } else {
+                    alert('Failed to save language preference');
+                    selector.disabled = false;
+                }
+            } catch (error) {
+                console.error('Error changing language:', error);
+                alert('Error changing language. Please try again.');
+                selector.disabled = false;
+            }
+        }
+
+        // CHAT SESSION FUNCTIONS
+        async function loadChatSessions() {
+            const response = await fetch('/api/sessions');
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                const list = document.getElementById('chatsList');
+                list.innerHTML = '';
+                
+                data.sessions.forEach(sess => {
+                    const item = document.createElement('div');
+                    item.className = 'chat-item';
+                    item.innerHTML = `
+                        <div class="chat-item-text" onclick="loadSession(${sess.id})">${sess.session_name}</div>
+                        <div class="chat-item-actions">
+                            <button class="chat-item-btn" onclick="openRenameModal(${sess.id}, '${sess.session_name.replace(/'/g, "\\'")}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="chat-item-btn" onclick="deleteSession(${sess.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+        }
+
+        async function loadSharedChats() {
+            const response = await fetch('/api/shared-chats');
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                const list = document.getElementById('sharedChatsList');
+                list.innerHTML = '';
+                
+                data.shared_chats.forEach(chat => {
+                    const item = document.createElement('div');
+                    item.className = 'chat-item';
+                    item.innerHTML = `
+                        <div class="chat-item-text" onclick="loadSession(${chat.id})">
+                            ${chat.session_name}<br><small style="color: #999;">from ${chat.shared_by}</small>
+                        </div>
+                    `;
+                    list.appendChild(item);
+                });
+            }
+        }
+
+        async function newChat() {
+            const response = await fetch('/api/sessions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ session_name: `Chat ${new Date().toLocaleString()}` })
+            });
+            
+            const data = await response.json();
+            if (data.status === 'success') {
+                currentSessionId = data.session_id;
+                document.getElementById('sessionTitle').textContent = data.session_name;
+                document.getElementById('chatContainer').innerHTML = '';
+                uploadedFiles = [];
+                loadChatSessions();
+            }
+        }
+
+        async function loadSession(sessionId) {
+            const response = await fetch(`/api/sessions/${sessionId}`);
+            const data = await response.json();
+            
+            if (data.status === 'success') {
+                currentSessionId = sessionId;
+                document.getElementById('sessionTitle').textContent = data.session_name;
+                document.getElementById('chatContainer').innerHTML = '';
+                uploadedFiles = [];
+                
+                data.messages.forEach(msg => {
+                    addMessage(msg.role, msg.content);
+                });
+                
+                closeSidebar();
+            }
+        }
+
+        async function deleteSession(sessionId) {
+            if (!confirm('Are you sure you want to delete this chat?')) return;
+            
+            await fetch(`/api/sessions/${sessionId}`, { method: 'DELETE' });
+            loadChatSessions();
+            
+            if (currentSessionId === sessionId) {
+                newChat();
+            }
+        }
+
+        async function deleteCurrentChat() {
+            if (!currentSessionId) {
+                alert('No active chat to delete');
+                return;
+            }
+            deleteSession(currentSessionId);
+        }
+
+        // RENAME FUNCTIONS
+        let renamingSessionId = null;
+
+        function openRenameModal(sessionId, currentName) {
+            renamingSessionId = sessionId;
+            document.getElementById('renameChatInput').value = currentName;
+            document.getElementById('renameModal').classList.add('active');
+        }
+
+        function closeRenameModal() {
+            document.getElementById('renameModal').classList.remove('active');
+        }
+
+        async function renameChat() {
+            const newName = document.getElementById('renameChatInput').value;
+            if (!newName.trim()) return;
+            
+            await fetch(`/api/sessions/${renamingSessionId}/rename`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ session_name: newName })
+            });
+            
+            loadChatSessions();
+            closeRenameModal();
+        }
+
+        // FAQ MODAL FUNCTIONS
+        let FAQs = [
+            {
+                category: "Getting Started",
+                question: "How do I start a conversation with the chatbot?",
+                answer: "Simply type your legal question in the message input field and press Enter or click Send. The AI will analyze your question and provide relevant legal information."
+            },
+            {
+                category: "Getting Started",
+                question: "Can I use voice input?",
+                answer: "Yes! Click the microphone icon to use voice typing. Speak your question, and it will be converted to text automatically."
+            },
+            {
+                category: "Chat Management",
+                question: "How do I start a new chat?",
+                answer: "Click the '+' button or 'New Chat' button on the left sidebar to start a fresh conversation. Your previous chats will be saved in the history."
+            },
+            {
+                category: "Chat Management",
+                question: "Can I rename my chats?",
+                answer: "Yes! Right-click on any chat in the history sidebar and select 'Rename' to give it a custom name."
+            },
+            {
+                category: "Chat Management",
+                question: "How do I delete a chat?",
+                answer: "Right-click on the chat in the history and select 'Delete'. You can also clear all chat history using the settings menu."
+            },
+            {
+                category: "Features",
+                question: "What topics can I ask about?",
+                answer: "You can ask questions about various legal topics including contract law, constitutional law, criminal law, civil rights, property law, and more."
+            },
+            {
+                category: "Features",
+                question: "Is the AI a substitute for a real lawyer?",
+                answer: "No. This AI is an educational tool providing information to help you understand legal concepts. For legal advice on specific matters, consult with a qualified attorney."
+            },
+            {
+                category: "Features",
+                question: "How accurate is the information provided?",
+                answer: "The information is based on legal documents and training data. While efforts are made to ensure accuracy, laws vary by jurisdiction and change over time. Always verify important information with official sources."
+            },
+            {
+                category: "Privacy & Security",
+                question: "Is my conversation data private?",
+                answer: "Your conversations are processed securely. Review our privacy policy for detailed information about data usage and storage."
+            },
+            {
+                category: "Privacy & Security",
+                question: "Can I export my chat history?",
+                answer: "You can download chat transcripts to keep records of your conversations. Use the export feature in the menu."
+            },
+            {
+                category: "Troubleshooting",
+                question: "What should I do if I'm not getting good answers?",
+                answer: "Try rephrasing your question more specifically. Provide context about your situation. If issues persist, try starting a new chat or refreshing the page."
+            },
+            {
+                category: "Troubleshooting",
+                question: "Why is the response taking so long?",
+                answer: "Complex questions may take longer to process. The system is analyzing your question and searching relevant legal information. Please wait a moment."
+            }
+        ];
+
+        function openFaqModal() {
+            // Populate category filter
+            const categories = [...new Set(FAQs.map(faq => faq.category))];
+            const categorySelect = document.getElementById('faqModalCategoryFilter');
+            
+            // Clear existing options (except the first one)
+            while (categorySelect.options.length > 1) {
+                categorySelect.remove(1);
+            }
+            
+            categories.forEach(cat => {
+                const option = document.createElement('option');
+                option.value = cat;
+                option.textContent = cat;
+                categorySelect.appendChild(option);
+            });
+            
+            displayFaqsModal(FAQs);
+            document.getElementById('faqModal').style.display = 'flex';
+        }
+
+        function closeFaqModal() {
+            document.getElementById('faqModal').style.display = 'none';
+        }
+
+        function displayFaqsModal(faqs) {
+            const faqList = document.getElementById('faqModalList');
+            faqList.innerHTML = '';
+            
+            if (faqs.length === 0) {
+                faqList.innerHTML = '<p style="text-align: center; color: #999; padding: 20px;">No FAQs found</p>';
+                return;
+            }
+            
+            faqs.forEach((faq, index) => {
+                const faqItem = document.createElement('div');
+                faqItem.style.cssText = `
+                    background: rgba(255,215,0,0.05);
+                    border: 1px solid rgba(255,215,0,0.2);
+                    border-radius: 8px;
+                    padding: 15px;
+                    margin-bottom: 12px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                `;
+                
+                faqItem.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                        <div style="flex: 1;">
+                            <span style="display: inline-block; background: rgba(255,215,0,0.2); color: #ffd700; padding: 3px 8px; border-radius: 4px; font-size: 11px; margin-right: 8px; font-weight: bold;">${faq.category}</span>
+                            <h4 style="margin: 8px 0 5px 0; color: #ffd700; font-size: 14px;">${faq.question}</h4>
+                        </div>
+                        <span style="color: #ffd700; font-size: 18px; font-weight: bold;">+</span>
+                    </div>
+                    <div class="faq-answer" style="display: none; color: #e5e5e5; font-size: 13px; line-height: 1.6; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,215,0,0.1);">
+                        ${faq.answer}
+                    </div>
+                `;
+                
+                faqItem.addEventListener('click', function() {
+                    const answer = this.querySelector('.faq-answer');
+                    const toggle = this.querySelector('span:last-child');
+                    if (answer.style.display === 'none') {
+                        answer.style.display = 'block';
+                        toggle.textContent = '−';
+                    } else {
+                        answer.style.display = 'none';
+                        toggle.textContent = '+';
+                    }
+                });
+                
+                faqItem.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = 'rgba(255,215,0,0.1)';
+                    this.style.borderColor = 'rgba(255,215,0,0.4)';
+                });
+                
+                faqItem.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = 'rgba(255,215,0,0.05)';
+                    this.style.borderColor = 'rgba(255,215,0,0.2)';
+                });
+                
+                faqList.appendChild(faqItem);
+            });
+        }
+
+        function searchFaqsModal() {
+            const searchTerm = document.getElementById('faqModalSearchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('faqModalCategoryFilter').value;
+            
+            let filtered = FAQs.filter(faq => {
+                const matchesSearch = faq.question.toLowerCase().includes(searchTerm) || 
+                                     faq.answer.toLowerCase().includes(searchTerm);
+                const matchesCategory = categoryFilter === '' || faq.category === categoryFilter;
+                return matchesSearch && matchesCategory;
+            });
+            
+            displayFaqsModal(filtered);
+        }
+
+        function filterFaqsModal() {
+            searchFaqsModal(); // Reuse the search function to apply both filters
+        }
+
+        // SHARE FUNCTIONS
+        function openShareModal() {
+            if (!currentSessionId) {
+                alert('No active chat to share');
+                return;
+            }
+            document.getElementById('shareModal').classList.add('active');
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+
+        async function shareChat() {
+            const username = document.getElementById('shareUsername').value;
+            if (!username.trim()) return;
+            
+            const response = await fetch(`/api/sessions/${currentSessionId}/share`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username })
+            });
+            
+            const data = await response.json();
+            alert(data.message);
+            closeShareModal();
+        }
+
+        // NAVIGATION FUNCTIONS
+        function showChatHistory() {
+            document.getElementById('my-chats').style.display = 'block';
+            document.getElementById('shared').style.display = 'none';
+            loadChatSessions();
+            closeSidebar();
+        }
+
+        function showSharedChats() {
+            document.getElementById('my-chats').style.display = 'none';
+            document.getElementById('shared').style.display = 'block';
+            loadSharedChats();
+            closeSidebar();
+        }
+
+        function showFaqsSection() {
+            openFaqModal();
+            closeSidebar();
+        }
+
+        // FAQ FUNCTIONS
+        let allFaqs = [];
+
+        async function loadFaqsUI() {
+            try {
+                const response = await fetch('/api/faqs');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    allFaqs = data.faqs;
+                    displayFaqs(allFaqs);
+                    loadFaqCategories();
+                }
+            } catch (e) {
+                console.error('Error loading FAQs:', e);
+                document.getElementById('faqsList').innerHTML = '<p style="color: #999; padding: 10px;">Error loading FAQs</p>';
+            }
+        }
+
+        function displayFaqs(faqs) {
+            const list = document.getElementById('faqsList');
+            list.innerHTML = '';
+            
+            if (faqs.length === 0) {
+                list.innerHTML = '<p style="color: #999; padding: 10px; font-size: 12px;">No FAQs found</p>';
+                return;
+            }
+            
+            faqs.forEach(faq => {
+                const item = document.createElement('div');
+                item.className = 'faq-item';
+                item.innerHTML = `
+                    <div class="faq-question" onclick="toggleFaqItem(this)">
+                        <span class="faq-question-text">${faq.question}</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>${faq.answer}</p>
+                        <div class="faq-category">${faq.category}</div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function toggleFaqItem(element) {
+            const item = element.parentElement;
+            item.classList.toggle('active');
+        }
+
+        async function loadFaqCategories() {
+            try {
+                const response = await fetch('/api/faqs/categories');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const select = document.getElementById('faqCategoryFilter');
+                    const currentValue = select.value;
+                    select.innerHTML = '<option value="">All Categories</option>';
+                    
+                    data.categories.forEach(category => {
+                        const option = document.createElement('option');
+                        option.value = category;
+                        option.textContent = category;
+                        select.appendChild(option);
+                    });
+                    
+                    select.value = currentValue;
+                }
+            } catch (e) {
+                console.error('Error loading categories:', e);
+            }
+        }
+
+        function searchFaqsUI() {
+            const query = document.getElementById('faqSearchInput').value.trim();
+            const category = document.getElementById('faqCategoryFilter').value;
+            
+            let filtered = allFaqs;
+            
+            if (query) {
+                filtered = filtered.filter(faq => 
+                    faq.question.toLowerCase().includes(query.toLowerCase()) ||
+                    faq.answer.toLowerCase().includes(query.toLowerCase())
+                );
+            }
+            
+            if (category) {
+                filtered = filtered.filter(faq => faq.category === category);
+            }
+            
+            displayFaqs(filtered);
+        }
+
+        function filterFaqsByCategory() {
+            searchFaqsUI();
+        }
+
+        // SIDEBAR TOGGLE
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        function closeSidebar() {
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.add('collapsed');
+            }
+        }
+
+        // MESSAGE FUNCTIONS
+        function addMessage(role, content, intent = null, intentName = null, confidence = null) {
+            const container = document.getElementById('chatContainer');
+            const message = document.createElement('div');
+            message.className = `message ${role === 'user' ? 'user' : 'ai'}`;
+            
+            message.innerHTML = `
+                <div class="message-content">${escapeHtml(content)}</div>
+                ${role === 'assistant' ? `
+                    <div class="message-actions">
+                        <button onclick="copyMessage(this)"><i class="fas fa-copy"></i></button>
+                    </div>
+                ` : ''}
+            `;
+            
+            container.appendChild(message);
+            container.scrollTop = container.scrollHeight;
+        }
+
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            const currentLanguage = document.getElementById('languageSelect').value;
+            
+            if (!message) return;
+            
+            if (!currentSessionId) {
+                await newChat();
+            }
+            
+            addMessage('user', message);
+            input.value = '';
+            
+            try {
+                // Get intelligent response with intent detection
+                const response = await fetch('/api/intelligent-chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, session_id: currentSessionId })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    let responseText = data.reply;
+                    const intent = data.intent;
+                    const intentName = data.intent_name;
+                    const confidence = data.confidence;
+                    
+                    // Translate response if language is not English
+                    if (currentLanguage !== 'en') {
+                        try {
+                            const translationResponse = await fetch('/api/translate-response', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ 
+                                    text: responseText, 
+                                    language: currentLanguage 
+                                })
+                            });
+                            
+                            const translationData = await translationResponse.json();
+                            if (translationData.status === 'success') {
+                                responseText = translationData.translated_text;
+                            }
+                        } catch (e) {
+                            console.log('Translation not available, showing original response');
+                        }
+                    }
+                    
+                    addMessage('assistant', responseText, intent, intentName, confidence);
+                    
+                    // Play voice if enabled
+                    if (voiceOutputEnabled) {
+                        playVoiceResponse(responseText);
+                    }
+                } else {
+                    addMessage('assistant', data.reply || 'Unable to process your request.');
+                }
+            } catch (error) {
+                console.error('Chat error:', error);
+                addMessage('assistant', 'An error occurred while processing your request. Please try again.');
+            }
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function copyMessage(btn) {
+            const content = btn.parentElement.previousElementSibling.textContent;
+            navigator.clipboard.writeText(content);
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-copy"></i>';
+            }, 2000);
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // FILE UPLOAD
+        async function handleFileUpload(event) {
+            const file = event.target.files[0];
+            
+            // Validate file selection
+            if (!file) {
+                alert('Please select a file');
+                return;
+            }
+            
+            // Get current session ID
+            if (!currentSessionId) {
+                alert('Please start a new chat session first');
+                return;
+            }
+            
+            // Validate file size (16MB limit)
+            const maxSize = 16 * 1024 * 1024; // 16MB
+            if (file.size > maxSize) {
+                alert('File size exceeds 16MB limit');
+                event.target.value = '';
+                return;
+            }
+            
+            // Validate file type
+            const allowedTypes = ['application/pdf', 'text/plain', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'image/jpeg', 'image/png'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('File type not allowed. Allowed: PDF, TXT, DOCX, JPG, PNG');
+                event.target.value = '';
+                return;
+            }
+            
+            // Show loading state
+            const uploadBtn = document.querySelector('.file-upload-btn');
+            const originalText = uploadBtn.innerHTML;
+            uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+            uploadBtn.disabled = true;
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('session_id', currentSessionId);
+            
+            try {
+                const response = await fetch('/api/upload-file', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    console.log('✅ File uploaded successfully:', data);
+                    uploadedFiles.push(data.filename);
+                    showFilePreview(data.filename, data.file_path);
+                    
+                    // Display file content in chat
+                    if (data.content) {
+                        const fileMessage = `📎 File: ${data.filename}\n\n${data.content}`;
+                        addMessage('user', fileMessage);
+                    }
+                    
+                    // Clear the input
+                    event.target.value = '';
+                } else {
+                    alert('Error: ' + (data.message || 'File upload failed'));
+                    console.error('Upload error:', data);
+                }
+            } catch (error) {
+                console.error('❌ Upload error:', error);
+                alert('Upload failed: ' + error.message);
+            } finally {
+                // Restore button
+                uploadBtn.innerHTML = originalText;
+                uploadBtn.disabled = false;
+            }
+        }
+
+        function showFilePreview(filename, filepath) {
+            const preview = document.getElementById('filePreview');
+            const fileIcon = filename.toLowerCase().endsWith('.pdf') ? 'fa-file-pdf' :
+                           filename.toLowerCase().endsWith('.txt') ? 'fa-file-lines' :
+                           filename.toLowerCase().endsWith('.docx') ? 'fa-file-word' :
+                           ['jpg', 'jpeg', 'png'].some(ext => filename.toLowerCase().endsWith(ext)) ? 'fa-image' :
+                           'fa-file';
+            
+            preview.innerHTML += `
+                <div class="file-item">
+                    <i class="fas ${fileIcon}" style="color: #FFD700;"></i>
+                    <span>${filename}</span>
+                    <button onclick="this.parentElement.remove()" style="margin-left: auto; background: none; border: none; color: gold; cursor: pointer; font-size: 18px;">×</button>
+                </div>
+            `;
+            preview.style.display = 'block';
+        }
+
+        // VOICE FUNCTIONS
+        async function toggleVoiceInput() {
+            const btn = document.getElementById('voiceBtn');
+            btn.classList.toggle('recording');
+            
+            if (btn.classList.contains('recording')) {
+                startVoiceRecording();
+            }
+        }
+
+        function startVoiceRecording() {
+            const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.onstart = () => {
+                document.getElementById('voiceBtn').classList.add('recording');
+            };
+            recognition.onresult = (event) => {
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                document.getElementById('messageInput').value = transcript;
+                document.getElementById('voiceBtn').classList.remove('recording');
+            };
+            recognition.start();
+        }
+
+        function toggleVoiceOutput() {
+            voiceOutputEnabled = !voiceOutputEnabled;
+            document.getElementById('speakerBtn').style.opacity = voiceOutputEnabled ? '1' : '0.5';
+        }
+
+        async function playVoiceResponse(text) {
+            const response = await fetch('/api/text-to-speech', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text })
+            });
+            
+            const audio = await response.blob();
+            const url = URL.createObjectURL(audio);
+            const audioElement = new Audio(url);
+            audioElement.play();
+        }
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Auto-resize textarea
+        document.getElementById('messageInput').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+        });
+
+        /* ========== NOTES FUNCTIONS ========== */
+        
+        // Load notes from localStorage on page load
+        window.addEventListener('load', () => {
+            const savedNotes = localStorage.getItem('chatbotNotes');
+            if (savedNotes) {
+                document.getElementById('notesTextarea').value = savedNotes;
+                updateCharCount();
+            }
+        });
+
+        // Update character count
+        document.getElementById('notesTextarea').addEventListener('input', function() {
+            updateCharCount();
+            // Save notes to localStorage automatically
+            localStorage.setItem('chatbotNotes', this.value);
+        });
+
+        function updateCharCount() {
+            const textarea = document.getElementById('notesTextarea');
+            const count = textarea.value.length;
+            document.getElementById('charCount').textContent = count + ' character' + (count !== 1 ? 's' : '');
+        }
+
+        // Toggle notes panel on mobile
+        function toggleNotesPanel() {
+            const panel = document.getElementById('notesPanel');
+            const btn = event.target.closest('.notes-toggle-btn');
+            
+            panel.classList.toggle('collapsed');
+            
+            if (panel.classList.contains('collapsed')) {
+                btn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            } else {
+                btn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            }
+        }
+
+        // Clear notes
+        function clearNotes() {
+            if (confirm('Are you sure you want to clear all notes? This action cannot be undone.')) {
+                document.getElementById('notesTextarea').value = '';
+                updateCharCount();
+                localStorage.removeItem('chatbotNotes');
+                alert('Notes cleared successfully!');
+            }
+        }
+
+        // Download notes as file
+        async function downloadNotesAsFile(format) {
+            const notes = document.getElementById('notesTextarea').value;
+            if (!notes.trim()) {
+                alert('Your notes are empty. Please write some notes first.');
+                return;
+            }
+
+            const timestamp = new Date().toLocaleString().replace(/[\/: ]/g, '-');
+            
+            if (format === 'word') {
+                downloadAsWord(notes, timestamp);
+            } else if (format === 'pdf') {
+                downloadAsPdf(notes, timestamp);
+            }
+        }
+
+        // Download as Word file
+        async function downloadAsWord(notes, timestamp) {
+            try {
+                const response = await fetch('/api/generate-word', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        content: notes,
+                        filename: `LawGyan-Notes-${timestamp}.docx`
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to generate Word document');
+                }
+
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `LawGyan-Notes-${timestamp}.docx`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error('Error downloading Word document:', error);
+                alert('Failed to generate Word document. Please try again.');
+            }
+        }
+
+        // Download as PDF file
+        async function downloadAsPdf(notes, timestamp) {
+            try {
+                const response = await fetch('/api/generate-pdf', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        content: notes,
+                        filename: `LawGyan-Notes-${timestamp}.pdf`
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to generate PDF');
+                }
+
+                const blob = await response.blob();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `LawGyan-Notes-${timestamp}.pdf`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error('Error downloading PDF:', error);
+                alert('Failed to generate PDF. Please try again.');
+            }
+        }
+
+        // ===== FILE UPLOAD FUNCTIONS =====
+
+        // Show upload modal
+        function showUploadModal() {
+            document.getElementById('uploadModal').classList.add('active');
+        }
+
+        // Close upload modal
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('active');
+            document.getElementById('fileInput').value = '';
+        }
+
+        // Upload document
+        async function uploadDocument() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select a file to upload.');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('session_id', currentSessionId || '');
+
+            try {
+                const response = await fetch('/api/upload-file', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    alert('File uploaded successfully!');
+                    closeUploadModal();
+                    loadUploadedFiles();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Upload error:', error);
+                alert('Failed to upload file. Please try again.');
+            }
+        }
+
+        // ===== FILES MODAL FUNCTIONS =====
+
+        // Show files modal
+        async function showFilesModal() {
+            document.getElementById('filesModal').classList.add('active');
+            await loadUploadedFiles();
+        }
+
+        // Close files modal
+        function closeFilesModal() {
+            document.getElementById('filesModal').classList.remove('active');
+        }
+
+        // Load uploaded files
+        async function loadUploadedFiles() {
+            try {
+                const params = currentSessionId ? `?session_id=${currentSessionId}` : '';
+                const response = await fetch(`/api/list-uploaded-files${params}`);
+                const data = await response.json();
+
+                if (data.status === 'success' && data.files && data.files.length > 0) {
+                    const container = document.getElementById('filesListContainer');
+                    container.innerHTML = '';
+
+                    data.files.forEach(file => {
+                        const fileItem = document.createElement('div');
+                        fileItem.style.cssText = 'background: rgba(255,255,255,0.05); padding: 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,215,0,0.1);';
+                        
+                        const fileIcon = getFileIcon(file.filename);
+                        const uploadDate = new Date(file.upload_date).toLocaleString();
+                        
+                        fileItem.innerHTML = `
+                            <div style="flex: 1;">
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+                                    <i class="${fileIcon}" style="font-size: 20px; color: gold;"></i>
+                                    <span style="font-weight: 500; color: #e5e5e5;">${file.filename}</span>
+                                </div>
+                                <div style="font-size: 12px; color: #999;">Uploaded: ${uploadDate}</div>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button onclick="downloadUploadedFile(${file.id}, '${file.filename}')" style="padding: 8px 12px; background: rgba(255,215,0,0.2); border: 1px solid rgba(255,215,0,0.4); color: gold; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.2s;">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                                <button onclick="deleteUploadedFile(${file.id})" style="padding: 8px 12px; background: rgba(255,0,0,0.2); border: 1px solid rgba(255,0,0,0.4); color: #ff6b6b; border-radius: 6px; cursor: pointer; font-size: 12px; transition: all 0.2s;">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        `;
+                        
+                        container.appendChild(fileItem);
+                    });
+                } else {
+                    const container = document.getElementById('filesListContainer');
+                    container.innerHTML = `
+                        <div style="text-align: center; color: #999; padding: 40px 20px;">
+                            <i class="fas fa-folder-open" style="font-size: 48px; margin-bottom: 10px;"></i>
+                            <p>No files uploaded yet</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Load files error:', error);
+                alert('Failed to load files. Please try again.');
+            }
+        }
+
+        // Get file icon based on extension
+        function getFileIcon(filename) {
+            const ext = filename.split('.').pop().toLowerCase();
+            const iconMap = {
+                'pdf': 'fas fa-file-pdf',
+                'txt': 'fas fa-file-alt',
+                'doc': 'fas fa-file-word',
+                'docx': 'fas fa-file-word',
+                'jpg': 'fas fa-image',
+                'jpeg': 'fas fa-image',
+                'png': 'fas fa-image',
+                'gif': 'fas fa-image'
+            };
+            return iconMap[ext] || 'fas fa-file';
+        }
+
+        // Download uploaded file
+        async function downloadUploadedFile(fileId, filename) {
+            try {
+                window.location.href = `/api/download-file/${fileId}`;
+            } catch (error) {
+                console.error('Download error:', error);
+                alert('Failed to download file.');
+            }
+        }
+
+        // Delete uploaded file
+        async function deleteUploadedFile(fileId) {
+            if (confirm('Are you sure you want to delete this file?')) {
+                try {
+                    const response = await fetch(`/api/delete-file/${fileId}`, {
+                        method: 'POST'
+                    });
+
+                    const data = await response.json();
+
+                    if (data.status === 'success') {
+                        alert('File deleted successfully!');
+                        await loadUploadedFiles();
+                    } else {
+                        alert('Error: ' + data.message);
+                    }
+                } catch (error) {
+                    console.error('Delete error:', error);
+                    alert('Failed to delete file.');
+                }
+            }
+        }
+
+        // ===== TEMPLATES FUNCTIONS =====
+        
+        async function showTemplatesModal() {
+            document.getElementById('templatesModal').classList.add('active');
+            await loadTemplates();
+        }
+
+        function closeTemplatesModal() {
+            document.getElementById('templatesModal').classList.remove('active');
+        }
+
+        function closeTemplateFormModal() {
+            document.getElementById('templateFormModal').classList.remove('active');
+        }
+
+        async function loadTemplates() {
+            try {
+                const response = await fetch('/api/templates');
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const container = document.getElementById('templatesContainer');
+                    container.innerHTML = '';
+
+                    const templates_map = {
+                        'complaint': { name: '📧 Complaint Letter', desc: 'Draft a formal complaint letter' },
+                        'agreement': { name: '📝 Agreement', desc: 'Create a legal agreement document' },
+                        'notice': { name: '⚠️ Legal Notice', desc: 'Send an official legal notice' },
+                        'petition': { name: '⚖️ Court Petition', desc: 'File a petition to court' },
+                        'affidavit': { name: '✍️ Affidavit', desc: 'Create a sworn statement' },
+                        'power_of_attorney': { name: '👤 Power of Attorney', desc: 'Authorize legal representation' },
+                        'lease_agreement': { name: '🏠 Lease Agreement', desc: 'Draft a property lease' },
+                        'settlement': { name: '🤝 Settlement Agreement', desc: 'Settle a dispute' },
+                        'noc': { name: '✓ No Objection Certificate', desc: 'Issue NOC' }
+                    };
+
+                    data.templates.forEach(template_type => {
+                        const tmpl = templates_map[template_type] || { name: template_type, desc: 'Generate template' };
+                        const templateItem = document.createElement('div');
+                        templateItem.style.cssText = 'background: rgba(255,215,0,0.05); border: 1px solid rgba(255,215,0,0.2); border-radius: 8px; padding: 15px; margin-bottom: 10px; cursor: pointer; transition: all 0.3s;';
+                        
+                        templateItem.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <h4 style="margin: 0 0 5px 0; color: #ffd700; font-size: 16px;">${tmpl.name}</h4>
+                                    <p style="margin: 0; color: #999; font-size: 13px;">${tmpl.desc}</p>
+                                </div>
+                                <button onclick="openTemplateForm('${template_type}')" style="padding: 8px 16px; background: rgba(255,215,0,0.2); border: 1px solid rgba(255,215,0,0.4); color: #ffd700; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                                    Generate
+                                </button>
+                            </div>
+                        `;
+                        
+                        templateItem.addEventListener('mouseenter', function() {
+                            this.style.backgroundColor = 'rgba(255,215,0,0.1)';
+                            this.style.borderColor = 'rgba(255,215,0,0.4)';
+                        });
+                        
+                        templateItem.addEventListener('mouseleave', function() {
+                            this.style.backgroundColor = 'rgba(255,215,0,0.05)';
+                            this.style.borderColor = 'rgba(255,215,0,0.2)';
+                        });
+                        
+                        container.appendChild(templateItem);
+                    });
+                } else {
+                    document.getElementById('templatesContainer').innerHTML = '<p style="color: #999; text-align: center;">Error loading templates</p>';
+                }
+            } catch (error) {
+                console.error('Error loading templates:', error);
+                document.getElementById('templatesContainer').innerHTML = '<p style="color: #999; text-align: center;">Failed to load templates</p>';
+            }
+        }
+
+        function openTemplateForm(templateType) {
+            const templates_map = {
+                'complaint': { 
+                    name: '📧 Complaint Letter', 
+                    fields: [
+                        { name: 'sender_name', label: 'Your Name', type: 'text' },
+                        { name: 'sender_address', label: 'Your Address', type: 'text' },
+                        { name: 'date', label: 'Date', type: 'text' },
+                        { name: 'receiver_name', label: 'Recipient Name', type: 'text' },
+                        { name: 'receiver_address', label: 'Recipient Address', type: 'text' },
+                        { name: 'subject', label: 'Subject', type: 'textarea' },
+                        { name: 'issue_description', label: 'Issue Description', type: 'textarea' },
+                        { name: 'required_action', label: 'Required Action', type: 'textarea' }
+                    ] 
+                },
+                'agreement': { 
+                    name: '📝 Agreement', 
+                    fields: [
+                        { name: 'date', label: 'Date', type: 'text' },
+                        { name: 'party_1_name', label: 'First Party Name', type: 'text' },
+                        { name: 'party_2_name', label: 'Second Party Name', type: 'text' },
+                        { name: 'agreement_subject', label: 'Agreement Subject', type: 'textarea' },
+                        { name: 'duration', label: 'Duration', type: 'text' }
+                    ] 
+                },
+                'notice': { 
+                    name: '⚠️ Legal Notice', 
+                    fields: [
+                        { name: 'your_name', label: 'Your Name', type: 'text' },
+                        { name: 'your_address', label: 'Your Address', type: 'text' },
+                        { name: 'date', label: 'Date', type: 'text' },
+                        { name: 'recipient_name', label: 'Recipient Name', type: 'text' },
+                        { name: 'recipient_address', label: 'Recipient Address', type: 'text' },
+                        { name: 'issue', label: 'Issue Details', type: 'textarea' },
+                        { name: 'required_action', label: 'Required Action', type: 'textarea' },
+                        { name: 'time_period', label: 'Time Period (Days)', type: 'text' }
+                    ] 
+                },
+                'petition': { 
+                    name: '⚖️ Court Petition', 
+                    fields: [
+                        { name: 'court_name', label: 'Court Name', type: 'text' },
+                        { name: 'petition_number', label: 'Petition Number', type: 'text' },
+                        { name: 'petitioner_name', label: 'Petitioner Name', type: 'text' },
+                        { name: 'respondent_name', label: 'Respondent Name', type: 'text' },
+                        { name: 'petition_subject', label: 'Petition Subject', type: 'textarea' },
+                        { name: 'petitioner_background', label: 'Petitioner Background', type: 'textarea' },
+                        { name: 'petition_grounds', label: 'Grounds for Petition', type: 'textarea' },
+                        { name: 'case_facts', label: 'Case Facts', type: 'textarea' },
+                        { name: 'relief_sought', label: 'Relief Sought', type: 'textarea' },
+                        { name: 'advocate_name', label: 'Advocate Name', type: 'text' }
+                    ] 
+                },
+                'affidavit': { 
+                    name: '✍️ Affidavit', 
+                    fields: [
+                        { name: 'affiant_name', label: 'Affiant Name', type: 'text' },
+                        { name: 'father_name', label: 'Father Name', type: 'text' },
+                        { name: 'affiant_address', label: 'Address', type: 'text' },
+                        { name: 'affidavit_details', label: 'Affidavit Details', type: 'textarea' },
+                        { name: 'additional_facts', label: 'Additional Facts', type: 'textarea' },
+                        { name: 'day', label: 'Day', type: 'text' },
+                        { name: 'month', label: 'Month', type: 'text' },
+                        { name: 'year', label: 'Year', type: 'text' },
+                        { name: 'place', label: 'Verification Place', type: 'text' }
+                    ] 
+                },
+                'power_of_attorney': { 
+                    name: '👤 Power of Attorney', 
+                    fields: [
+                        { name: 'principal_name', label: 'Principal Name', type: 'text' },
+                        { name: 'principal_address', label: 'Principal Address', type: 'text' },
+                        { name: 'attorney_name', label: 'Attorney Name', type: 'text' },
+                        { name: 'attorney_address', label: 'Attorney Address', type: 'text' },
+                        { name: 'scope_of_authority', label: 'Scope of Authority', type: 'textarea' },
+                        { name: 'duration', label: 'Duration', type: 'text' },
+                        { name: 'day', label: 'Day', type: 'text' },
+                        { name: 'month', label: 'Month', type: 'text' },
+                        { name: 'year', label: 'Year', type: 'text' },
+                        { name: 'witness_name', label: 'Witness Name', type: 'text' }
+                    ] 
+                },
+                'lease_agreement': { 
+                    name: '🏠 Lease Agreement', 
+                    fields: [
+                        { name: 'date', label: 'Date', type: 'text' },
+                        { name: 'landlord_name', label: 'Landlord Name', type: 'text' },
+                        { name: 'landlord_address', label: 'Landlord Address', type: 'text' },
+                        { name: 'tenant_name', label: 'Tenant Name', type: 'text' },
+                        { name: 'tenant_address', label: 'Tenant Address', type: 'text' },
+                        { name: 'property_address', label: 'Property Address', type: 'text' },
+                        { name: 'property_type', label: 'Property Type', type: 'text' },
+                        { name: 'lease_start_date', label: 'Lease Start Date', type: 'text' },
+                        { name: 'lease_duration', label: 'Lease Duration', type: 'text' },
+                        { name: 'lease_end_date', label: 'Lease End Date', type: 'text' },
+                        { name: 'monthly_rent', label: 'Monthly Rent', type: 'text' },
+                        { name: 'security_deposit', label: 'Security Deposit', type: 'text' },
+                        { name: 'rent_due_date', label: 'Rent Due Date', type: 'text' },
+                        { name: 'lease_terms', label: 'Lease Terms', type: 'textarea' },
+                        { name: 'maintenance_terms', label: 'Maintenance Terms', type: 'textarea' }
+                    ] 
+                },
+                'settlement': { 
+                    name: '🤝 Settlement Agreement', 
+                    fields: [
+                        { name: 'date', label: 'Date', type: 'text' },
+                        { name: 'party_a_name', label: 'Party A Name', type: 'text' },
+                        { name: 'party_b_name', label: 'Party B Name', type: 'text' },
+                        { name: 'dispute_subject', label: 'Dispute Subject', type: 'textarea' },
+                        { name: 'settlement_terms', label: 'Settlement Terms', type: 'textarea' },
+                        { name: 'settlement_amount', label: 'Settlement Amount', type: 'text' },
+                        { name: 'payment_date', label: 'Payment Date', type: 'text' }
+                    ] 
+                },
+                'noc': { 
+                    name: '✓ No Objection Certificate', 
+                    fields: [
+                        { name: 'date', label: 'Date', type: 'text' },
+                        { name: 'certificate_issuer_name', label: 'Issuer Name', type: 'text' },
+                        { name: 'issuer_address', label: 'Issuer Address', type: 'text' },
+                        { name: 'noc_subject', label: 'NOC Subject', type: 'textarea' },
+                        { name: 'certificate_details', label: 'Certificate Details', type: 'textarea' },
+                        { name: 'beneficiary_name', label: 'Beneficiary Name', type: 'text' },
+                        { name: 'permission_granted', label: 'Permission Granted', type: 'textarea' },
+                        { name: 'start_date', label: 'Start Date', type: 'text' },
+                        { name: 'end_date', label: 'End Date', type: 'text' },
+                        { name: 'issued_at', label: 'Issued At', type: 'text' },
+                        { name: 'issuer_designation', label: 'Issuer Designation', type: 'text' },
+                        { name: 'issuer_contact', label: 'Issuer Contact', type: 'text' }
+                    ] 
+                }
+            };
+
+            const tmpl = templates_map[templateType] || { name: templateType, fields: [] };
+            document.getElementById('templateFormTitle').textContent = `Generate ${tmpl.name}`;
+            
+            let formHtml = '';
+            tmpl.fields.forEach(field => {
+                const fieldLabel = field.label || field.name.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                if (field.type === 'textarea') {
+                    formHtml += `
+                        <div>
+                            <label style="display: block; color: #ffd700; font-size: 13px; font-weight: 600; margin-bottom: 5px;">${fieldLabel}</label>
+                            <textarea name="${field.name}" placeholder="Enter ${fieldLabel.toLowerCase()}" required style="width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.2); color: #e5e5e5; border-radius: 6px; font-size: 13px; min-height: 80px; resize: vertical; font-family: inherit;"></textarea>
+                        </div>
+                    `;
+                } else {
+                    formHtml += `
+                        <div>
+                            <label style="display: block; color: #ffd700; font-size: 13px; font-weight: 600; margin-bottom: 5px;">${fieldLabel}</label>
+                            <input type="text" name="${field.name}" placeholder="Enter ${fieldLabel.toLowerCase()}" required style="width: 100%; padding: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.2); color: #e5e5e5; border-radius: 6px; font-size: 13px;">
+                        </div>
+                    `;
+                }
+            });
+
+            document.getElementById('templateFormFields').innerHTML = formHtml || '<p style="color: #999;">No fields required</p>';
+            document.getElementById('templateForm').dataset.templateType = templateType;
+            document.getElementById('templateFormModal').classList.add('active');
+            closeTemplatesModal();
+        }
+
+        async function submitTemplateForm(event) {
+            event.preventDefault();
+            
+            const templateType = document.getElementById('templateForm').dataset.templateType;
+            const formData = new FormData(event.target);
+            
+            // Build properly structured values object
+            const values = {};
+            for (let [key, value] of formData.entries()) {
+                values[key] = value;
+            }
+
+            try {
+                const response = await fetch('/api/generate-template', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ type: templateType, values: values })
+                });
+
+                const data = await response.json();
+
+                if (data.status === 'success') {
+                    const template = data.template;
+                    const textarea = document.getElementById('notesTextarea');
+                    textarea.value = template;
+                    
+                    // Update character count
+                    document.getElementById('charCount').textContent = template.length + ' characters';
+                    
+                    // Close modal and show success
+                    closeTemplateFormModal();
+                    
+                    // Scroll to notes panel
+                    setTimeout(() => {
+                        document.getElementById('notesPanel').scrollIntoView({ behavior: 'smooth' });
+                        alert('✅ Template generated successfully! You can now edit and download it.');
+                    }, 300);
+                } else {
+                    alert('❌ Error: ' + (data.message || 'Template generation failed'));
+                }
+            } catch (error) {
+                console.error('Template generation error:', error);
+                alert('❌ Failed to generate template. Please try again.');
+            }
+        }
+    </script>
+
+</body>
+</html>
