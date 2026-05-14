@@ -190,7 +190,9 @@ Open http://localhost:5000 in your browser
 
 ## 📄 License
 
-This project is proprietary and confidential.
+© 2026 Kapil Ugale. All rights reserved.
+
+This project is developed for educational and portfolio purposes.
 
 ---
 
