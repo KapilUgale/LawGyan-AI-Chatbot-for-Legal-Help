@@ -1,201 +1,367 @@
-# LawGyan AI - Legal Assistant Chatbot
 
-An intelligent AI-powered legal assistance platform specifically designed for Indian law. Powered by Mistral AI and RAG (Retrieval-Augmented Generation), it provides instant legal guidance, case analysis, and document generation with 99.9% grounded responses.
+<!-- ========== ANIMATED HEADER ========== -->
 
-## ✨ Core Features
+<div align="center">
 
-### 🤖 AI Legal Assistance
-- **Mistral AI Integration** - Advanced language model for understanding legal queries
-- **RAG System** - Retrieval-Augmented Generation for grounded legal responses
-- **29 Legal Document Chunks** - Indian Penal Code + Constitution articles
-- **Quality Score System** - 0.9999 accuracy for legal responses
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=32&pause=1000&color=36BCF7&center=true&vCenter=true&width=800&lines=Welcome+to+LawGyan+AI+%F0%9F%9A%80;Your+AI-Powered+Legal+Assistant;Making+Indian+Law+Accessible+to+Everyone" alt="Typing SVG" />
 
-### 🎤 Voice & Audio
-- **Speech-to-Text** - Convert spoken queries to text
-- **Text-to-Speech** - Listen to AI responses in your preferred language
-- **Audio Processing** - FFmpeg integration for robust audio handling
+<br/>
 
-### 🌍 Multi-Language Support
-- 9 Indian languages (English, Hindi, Tamil, Telugu, Kannada, Malayalam, Punjabi, Gujarati)
+<h3>⚖️ LawGyan AI – Intelligent Legal Assistance Platform</h3>
+
+<p>
+  <b>Understand the Law. Know Your Rights. Get Guidance.</b>
+</p>
+
+<img src="https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/Flask-2.3.2-black?style=for-the-badge&logo=flask"/>
+<img src="https://img.shields.io/badge/Mistral_AI-Powered-FF7000?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/RAG-FAISS-00A67E?style=for-the-badge"/>
+
+<br/><br/>
+
+<a href="https://github.com/KapilUgale/Lawgyan-ai">
+  <img src="https://img.shields.io/badge/GitHub-View_Repository-181717?style=for-the-badge&logo=github"/>
+</a>
+
+<br/><br/>
+
+</div>
+
+---
+
+## 🌟 About LawGyan AI
+
+**LawGyan AI** is an AI-powered legal assistance chatbot designed specifically for the Indian legal system. It combines **Mistral AI, Retrieval-Augmented Generation (RAG), and FAISS vector search** to deliver relevant, context-aware legal information.
+
+The platform helps users understand Indian laws, explore legal references, analyze documents, and access legal guidance through a simple conversational interface.
+
+<div align="center">
+
+| 🧠 AI-Powered | 📚 Knowledge-Based | 🌍 Multilingual |
+|:---:|:---:|:---:|
+| Mistral AI | Indian Legal Documents | Indian Languages |
+
+</div>
+
+## ✨ Key Features
+
+<table>
+<tr>
+<td width="50%">
+
+### 🤖 AI Legal Assistant
+- Intelligent legal conversations
+- Mistral AI integration
+- RAG-based grounded responses
+- Context-aware answers
+
+</td>
+<td width="50%">
+
+### 🎤 Voice Interaction
+- Speech-to-Text conversion
+- Text-to-Speech responses
+- Audio processing with FFmpeg
+- Hands-free interaction
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🌍 Multilingual Support
+- English and Indian languages
 - Real-time language switching
-- Language preference saved per session
+- Session-based preferences
+- Multilingual communication
 
-### 📄 Document Processing
-- Upload and analyze legal documents (PDF, TXT, DOCX)
-- Auto-extract text and key information
-- Generate legal document templates
-- Secure file handling with validation
+</td>
+<td width="50%">
 
-### 📚 Legal Resources
-- **Indian Penal Code (IPC)** - 14 sections indexed
-- **Indian Constitution** - 15 articles indexed
-- **Case Law Search** - Access landmark judgments
-- **Quick Legal Reference** - Search by section or keyword
+### 📄 Document Analysis
+- PDF, TXT and DOCX uploads
+- Automatic text extraction
+- Legal document analysis
+- Legal template generation
 
-## 📋 Project Structure
+</td>
+</tr>
+<tr>
+<td width="50%">
 
+### 📚 Legal Knowledge Base
+- Indian Penal Code (IPC)
+- Indian Constitution articles
+- Landmark case law search
+- Quick legal references
+
+</td>
+<td width="50%">
+
+### 🔐 Secure Platform
+- User authentication
+- Password hashing
+- Session management
+- Secure file validation
+
+</td>
+</tr>
+</table>
+
+## 🧠 How It Works
+
+<div align="center">
+
+```mermaid
+flowchart TD
+    A(["👤 User"]) --> B["💬 Text / Voice Query"]
+    B --> C["🎙️ Speech Recognition"]
+    C --> D["🌐 Language Detection"]
+    D --> E["🔎 Intent & Entity Recognition"]
+    E --> F["📚 Legal Knowledge Retrieval"]
+    F --> G["⚡ FAISS Vector Search"]
+    G --> H["🤖 Mistral AI + RAG"]
+    H --> I["📝 Contextual Legal Response"]
+    I --> J["🔊 Text-to-Speech / Display"]
+    J --> K(["✅ User Feedback"])
+
+    style A fill:#2563eb,color:#fff
+    style H fill:#7c3aed,color:#fff
+    style K fill:#059669,color:#fff
 ```
-lawgyan/
-├── 📄 Core Files
-│   ├── app.py                    # Main Flask application
-│   ├── config.py                 # Configuration settings
-│   ├── requirements.txt           # Dependencies
-│   └── README.md                 # This file
+
+</div>
+
+### 🔍 RAG Architecture
+
+1. **Query Processing** – Understands the user's legal question.
+2. **Embedding Generation** – Sentence-Transformers converts text into 384-dimensional vectors.
+3. **Similarity Search** – FAISS retrieves relevant legal document chunks.
+4. **Response Generation** – Mistral AI generates an answer using retrieved context.
+5. **Response Delivery** – Displays the response or converts it into speech.
+
+## 📊 Project Highlights
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Legal_Document_Chunks-29-blueviolet?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/IPC_Sections-14-blue?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Constitution_Articles-15-success?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Embedding_Dimensions-384-orange?style=for-the-badge"/>
+
+</div>
+
+> **Note:** The 0.9999 value represents the reported retrieval/quality score in the project, not a verified 99.99% legal accuracy guarantee.
+
+## 🛠️ Technology Stack
+
+<div align="center">
+
+### Backend & Programming
+<img src="https://skillicons.dev/icons?i=python,flask,mysql,sqlite"/>
+
+### AI & Machine Learning
+<img src="https://img.shields.io/badge/Mistral_AI-FF7000?style=flat-square&logo=mistral&logoColor=white"/>
+<img src="https://img.shields.io/badge/FAISS-Vector_Search-008080?style=flat-square"/>
+<img src="https://img.shields.io/badge/Sentence--Transformers-Embeddings-FFCC00?style=flat-square&logoColor=black"/>
+
+### Frontend & Tools
+<img src="https://skillicons.dev/icons?i=html,css,javascript,git,github,vscode"/>
+
+</div>
+
+## 📂 Project Structure
+
+```text
+LawGyan-AI/
 │
-├── 🧠 AI/ML Modules
-│   ├── legal_documents.py        # Document loader
-│   ├── rag_system.py             # RAG with FAISS
-│   ├── mistral_rag_assistant.py  # Mistral integration
-│   └── rag_cache/                # Cached FAISS index
+├── app.py                       # Main Flask application
+├── config.py                    # Configuration settings
+├── requirements.txt             # Python dependencies
 │
-├── 🔧 Feature Modules
-│   ├── voice.py                  # Speech-to-text/TTS
-│   ├── language.py               # Language support
-│   ├── features.py               # Templates & search
-│   └── database.py               # Database functions
+├── AI-ML/
+│   ├── legal_documents.py       # Legal document loader
+│   ├── rag_system.py            # RAG and FAISS search
+│   ├── mistral_rag_assistant.py # Mistral AI integration
+│   └── rag_cache/               # Cached vector index
 │
-├── 📁 Frontend
+├── Features/
+│   ├── voice.py                 # Speech and audio features
+│   ├── language.py              # Language processing
+│   ├── features.py              # Legal features and templates
+│   └── database.py              # Database operations
+│
+├── Frontend/
 │   ├── templates/                # HTML templates
-│   ├── static/                   # CSS & JavaScript
-│   └── uploads/                  # User document uploads
+│   └── static/                   # CSS and JavaScript
 │
-└── 📚 Data
-    ├── legal_documents/          # IPC, Constitution
-    └── rag_cache/                # Cached embeddings
+├── uploads/                      # Uploaded documents
+├── legal_documents/              # Legal knowledge base
+└── README.md
 ```
 
-## 🛠️ Installation & Setup
+*Folder labels above group related modules conceptually; adjust them to match your actual repository paths.*
 
-### Prerequisites
-- **Python 3.8+**
-- **MySQL 8.0+** - Database server
-- **FFmpeg** - Audio processing
-- **Microphone** - For voice input
+## ⚙️ Installation & Setup
 
-### 1. Clone & Install
+### 1. Clone the Repository
 
 ```bash
-git clone <repository>
-cd lawgyan
+git clone https://github.com/KapilUgale/Lawgyan-ai.git
+
+cd Lawgyan-ai
+```
+
+### 2. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 2. Environment Configuration
+### 3. Configure Environment Variables
 
-Create `.env` file:
+Create a `.env` file in the project root:
 
 ```env
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=your_password
 DB_DB_NAME=lawgyan_db
-MISTRAL_API_KEY=your_mistral_key
-OPENAI_API_KEY=your_openai_key
+
+MISTRAL_API_KEY=your_mistral_api_key
+OPENAI_API_KEY=your_openai_api_key
 ```
 
-### 3. Database Setup
+### 4. Configure Database
+
+Create the database and required user table in MySQL:
 
 ```sql
 CREATE DATABASE user_management;
-
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    full_name VARCHAR(100),
-    email VARCHAR(100) UNIQUE,
-    username VARCHAR(50) UNIQUE,
-    password VARCHAR(255),
-    is_active BOOLEAN DEFAULT 1,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    last_login TIMESTAMP NULL
-);
 ```
 
-### 4. Run the Application
+Ensure your database and table names match the application's configuration.
+
+### 5. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open http://localhost:5000 in your browser
+<div align="center">
+
+🚀 **Open your browser and visit:**
+
+<a href="http://localhost:5000">
+  http://localhost:5000
+</a>
+
+</div>
 
 ## 🚀 Quick Start
 
-1. **Create an account** - Sign up or log in
-2. **Start chatting** - Ask legal questions directly
-3. **Use voice** - Click 🎤 button to ask questions using speech
-4. **Choose language** - Select your preferred language from dropdown
-5. **Upload documents** - Share legal documents for analysis
-6. **Search references** - Look up IPC sections or constitution articles
+| Step | Action | Description |
+|:---:|---|---|
+| 01 | 👤 Register | Create your account |
+| 02 | 💬 Chat | Ask Indian legal questions |
+| 03 | 🎤 Voice | Ask questions using your microphone |
+| 04 | 🌐 Language | Choose your preferred language |
+| 05 | 📄 Upload | Upload legal documents for analysis |
+| 06 | 🔎 Search | Explore IPC sections and Constitution articles |
 
 ## 🔗 API Endpoints
 
-### Chat & Queries
-- `POST /get-response` - Get AI legal response
-- `POST /new-chat` - Create chat session
-- `GET /get-messages/<session_id>` - Retrieve chat history
+| Method | Endpoint | Functionality |
+|---|---|---|
+| POST | `/get-response` | AI legal responses |
+| POST | `/new-chat` | Create chat session |
+| GET | `/get-messages/<session_id>` | Retrieve chat history |
+| POST | `/api/text-to-speech` | Text-to-Speech |
+| POST | `/api/speech-to-text` | Speech-to-Text |
+| POST | `/api/set-language` | Set language |
+| GET | `/api/get-language` | Get language preference |
+| POST | `/api/upload-file` | Upload documents |
+| POST | `/api/analyze-document` | Analyze documents |
+| POST | `/api/generate-template` | Generate legal templates |
+| POST | `/api/quick-reference` | Search legal references |
+| POST | `/api/search-case` | Search case law |
 
-### Voice & Language
-- `POST /api/text-to-speech` - Generate speech from text
-- `POST /api/speech-to-text` - Convert speech to text
-- `POST /api/set-language` - Set user language preference
-- `GET /api/get-language` - Get current language
+## 🔒 Security Features
 
-### Documents
-- `POST /api/upload-file` - Upload legal documents
-- `POST /api/analyze-document` - Analyze uploaded document
-
-### Templates & References
-- `POST /api/generate-template` - Generate legal templates
-- `POST /api/quick-reference` - Search legal references
-- `POST /api/search-case` - Search case law
-
-## 📚 Key Modules
-
-| Module | Purpose |
-|--------|---------|
-| `app.py` | Flask server, all routes and endpoints (30+ routes) |
-| `rag_system.py` | RAG implementation with FAISS vector search |
-| `mistral_rag_assistant.py` | Mistral AI integration for legal queries |
-| `voice.py` | Speech recognition and text-to-speech |
-| `language.py` | Multi-language support and translations |
-| `features.py` | Templates, case search, document analysis |
-| `database.py` | Database connection and queries |
-| `config.py` | Configuration settings and constants |
-
-## 🛡️ Security
-
-- ✅ **Password Hashing** - Werkzeug security for stored passwords
-- ✅ **Session Management** - Flask session-based authentication
-- ✅ **File Validation** - Type and size validation for uploads (16MB max)
-- ✅ **Input Sanitization** - All user inputs validated
-- ✅ **Secure Connections** - HTTPS ready
-- ✅ **Authentication** - User login required for API access
+- 🔐 Password hashing using Werkzeug.
+- 🛡️ Session-based authentication.
+- 📁 File type and size validation.
+- 🔍 Input validation and sanitization.
+- 🔑 API key management through environment variables.
+- 🌐 HTTPS-ready application architecture.
 
 ## 🐛 Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| Voice not working | Check microphone permissions in browser settings |
-| Language not changing | Clear browser cache and reload page |
-| Files not uploading | Verify file size (<16MB) and format (.pdf, .txt, .docx) |
-| AI responses empty | Check Mistral/OpenAI API keys in .env file |
-| Database connection error | Verify MySQL is running and credentials are correct |
+| Problem | Possible Solution |
+|---|---|
+| Voice not working | Check microphone permissions |
+| Language not changing | Clear browser cache |
+| File upload failing | Check file type and 16 MB limit |
+| Empty AI response | Verify Mistral/OpenAI API keys |
+| Database error | Check MySQL service and credentials |
 
-## 📱 Browser Support
+## 🌐 Browser Compatibility
 
-- ✅ Chrome/Chromium - Full support
-- ✅ Firefox - Full support
-- ✅ Edge - Full support
-- ⚠️ Safari - Partial support (voice limitations)
+| Browser | Support |
+|---|---|
+| Chrome | ✅ Full Support |
+| Firefox | ✅ Full Support |
+| Microsoft Edge | ✅ Full Support |
+| Safari | ⚠️ Partial Support |
 
-## 📄 License
+## 🔮 Future Enhancements
 
-© 2026 Kapil Ugale. All rights reserved.
+- [ ] Expand the Indian legal knowledge base.
+- [ ] Improve legal document summarization.
+- [ ] Add more Indian regional languages.
+- [ ] Enhance legal case search capabilities.
+- [ ] Improve response evaluation and citations.
+- [ ] Deploy the platform to a cloud environment.
 
-This project is developed for educational and portfolio purposes.
+## 👨‍💻 Developer
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Developed_By-Kapil_Ugale-blueviolet?style=for-the-badge"/>
+
+### **Kapil Ugale**
+
+*Computer Engineering | Python Developer | AI/ML Enthusiast*
+
+<a href="https://github.com/KapilUgale">
+<img src="https://img.shields.io/badge/GitHub-KapilUgale-181717?style=for-the-badge&logo=github"/>
+</a>
+
+<a href="https://www.linkedin.com/in/kapil-ugale-73b0a532a/">
+<img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin"/>
+</a>
+
+</div>
 
 ---
 
-**Version:** 2.0  
-**Updated:** March 2026  
-**Status:** Active Development
+<div align="center">
+
+### ⚖️ LawGyan AI
+
+**Making Legal Knowledge Accessible Through Artificial Intelligence.**
+
+<br/>
+
+<img src="https://img.shields.io/badge/Version-2.0-blue?style=flat-square"/>
+<img src="https://img.shields.io/badge/Status-Active_Development-success?style=flat-square"/>
+<img src="https://img.shields.io/badge/Year-2026-orange?style=flat-square"/>
+
+<br/><br/>
+
+⭐ **If you find this project interesting, consider giving it a star!**
+
+<sub>© 2026 Kapil Ugale. All Rights Reserved.</sub>
+
+</div>
